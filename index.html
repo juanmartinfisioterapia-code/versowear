@@ -70,7 +70,7 @@ input[type=file]{padding:10px}
 </style>
 <section class="cfg top" id="disena"><div class="w">
   <div>
-    <span class="tag">Camisetas personalizadas · 35 €</span>
+    <span class="tag">Camisetas personalizadas · 35 € · pago por Bizum</span>
     <h1>Tu canción, el segundo exacto en que rompe, en tu espalda.</h1>
     <p class="sub">Elige tu artista favorito y la canción que quieras. Dinos tu verso y el segundo en que rompe. Nosotros ponemos la magia: la portada del disco y el diseño en la espalda, y en el pecho el código de Spotify de tu canción. Lo escaneas y suena.</p>
     <form id="order" class="fields" novalidate>
@@ -91,12 +91,14 @@ input[type=file]{padding:10px}
       </div>
       <div class="row2">
         <div><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required></div>
-        <div><label for="tel">Teléfono <span>(opcional)</span></label><input id="tel" name="telefono" type="tel" autocomplete="tel"></div>
+        <div><label for="tel">Móvil con Bizum <span>(para el pago)</span></label><input id="tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="600 000 000" required></div>
       </div>
       <label class="chk"><input type="checkbox" id="uso" name="uso_personal" value="si" required> Pido esta camiseta para uso personal, no para revenderla.</label>
+      <label class="chk"><input type="checkbox" id="priv" name="acepta_privacidad" value="si" required> He leído y acepto el <a href="#legal">aviso legal, la privacidad y las condiciones de venta</a>.</label>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="btn" type="submit">Enviar mi diseño · 35 €</button>
       <div class="msg" id="msg" role="status"></div>
-      <p class="small">No pagas nada ahora. Primero te mandamos el diseño y, si te gusta, te pasamos el enlace de pago.</p>
+      <p class="small">No pagas nada ahora. Primero te mandamos el diseño y, cuando te guste, te enviamos una solicitud de Bizum de 35 € a tu móvil. Solo aceptas y listo.</p>
     </form>
   </div>
   <div class="prev">
@@ -183,7 +185,7 @@ input[type=file]{padding:10px}
   <div class="steps">
     <div class="step"><div class="n">1</div><h3>Nos dices tu tema</h3><p>Rellenas el formulario con artista, canción, verso y el minuto y segundo en que rompe.</p></div>
     <div class="step"><div class="n">2</div><h3>Te mandamos el diseño</h3><p>En 48 horas te llega una imagen de cómo queda. Si quieres cambiar algo, lo cambiamos.</p></div>
-    <div class="step"><div class="n">3</div><h3>Pagas y te llega</h3><p>Cuando lo apruebas, la imprimimos y en unos 7 a 10 días la tienes en casa.</p></div>
+    <div class="step"><div class="n">3</div><h3>Pagas por Bizum y te llega</h3><p>Cuando lo apruebas, te llega una solicitud de Bizum de 35 € al móvil. La aceptas, la imprimimos y en unos 7 a 10 días la tienes en casa.</p></div>
   </div>
 </div></section>
 
@@ -217,8 +219,26 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
   </div>
 </div></section>
 
+<style>
+.legal{padding:40px 0;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
+.legal details{background:var(--bg2);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.legal summary{cursor:pointer;color:var(--ink);font-weight:700;min-height:28px}
+.legal p{margin:10px 0 0}
+</style>
+<section class="legal" id="legal"><div class="w">
+  <details><summary>Aviso legal</summary>
+    <p>Versowear es una marca de Juan Martín Rubio, autónomo. NIF: ________. Domicilio: ________. Contacto: hola@versowear.es.</p>
+  </details>
+  <details><summary>Privacidad</summary>
+    <p>Responsable: Juan Martín Rubio. Usamos tu nombre, correo y móvil solo para preparar tu diseño, pedirte el pago por Bizum y enviarte la camiseta. No los vendemos ni los cedemos a nadie. Los formularios se envían a través de Formspree, que guarda los mensajes en nuestro nombre. Conservamos los datos mientras dure el pedido y lo que obligue la ley de facturación. Puedes pedir verlos, corregirlos o borrarlos escribiendo a hola@versowear.es, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+  </details>
+  <details><summary>Condiciones de venta</summary>
+    <p>Precio: 35 € con IVA incluido, más envío si se indica. Pago solo por Bizum, mediante una solicitud que te enviamos cuando apruebas el diseño. No imprimimos nada hasta recibir el pago. Cada camiseta se hace a tu medida con los datos que nos das, así que no tiene derecho de desistimiento (artículo 103 de la Ley de Consumidores). Si llega con un defecto de impresión o de la prenda, escríbenos en 14 días con una foto y te la cambiamos. Las camisetas son para uso personal y no se pueden revender.</p>
+  </details>
+</div></section>
+
 <footer><div class="w">
-  <span>Versowear · Hecho en España</span>
+  <span>Versowear · Hecho en España · <a href="#legal">Aviso legal y privacidad</a></span>
   <span>Instagram: <a href="https://www.instagram.com/versowear10/">@versowear10</a></span>
   <span>hola@versowear.es</span>
 </div></footer>
@@ -306,17 +326,19 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
   $('order').addEventListener('submit', async e => {
     e.preventDefault();
     const f = e.target, msg = $('msg');
-    const need = ['artista', 'cancion', 'spotify', 'verso', 'minuto', 'nombre', 'correo'];
+    const need = ['artista', 'cancion', 'spotify', 'verso', 'minuto', 'nombre', 'correo', 'tel'];
     const miss = need.find(id => !$(id).value.trim());
     if (miss) { msg.textContent = 'Te falta rellenar algún campo.'; $(miss).focus(); return; }
     if (!/^\d{1,2}:[0-5]\d$/.test($('minuto').value)) { msg.textContent = 'El minuto tiene que ir así: 5:46'; $('minuto').focus(); return; }
+    if (!/^(\+34)?[67]\d{8}$/.test($('tel').value.replace(/[\s.-]/g, ''))) { msg.textContent = 'Pon un móvil español con Bizum, por ejemplo 600 000 000.'; $('tel').focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('correo').value.trim())) { msg.textContent = 'Revisa el correo.'; $('correo').focus(); return; }
     if (!$('uso').checked) { msg.textContent = 'Marca la casilla de uso personal para seguir.'; return; }
+    if (!$('priv').checked) { msg.textContent = 'Marca la casilla de privacidad y condiciones para seguir.'; return; }
     if (!FORM_URL) { msg.textContent = 'Los pedidos todavía no están abiertos. Escríbenos a hola@versowear.es'; return; }
     msg.textContent = 'Enviando...';
     try {
       const r = await fetch(FORM_URL, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) });
-      if (r.ok) { msg.textContent = 'Recibido. En 48 horas te mandamos el diseño a tu correo.'; f.reset(); $('pImg').setAttribute('href', ''); $('pPh').style.display = ''; draw(); }
+      if (r.ok) { msg.textContent = 'Recibido. En 48 horas te mandamos el diseño a tu correo y, si te gusta, la solicitud de Bizum a tu móvil.'; f.reset(); $('pImg').setAttribute('href', ''); $('pPh').style.display = ''; draw(); }
       else msg.textContent = 'No se ha podido enviar. Prueba otra vez o escríbenos a hola@versowear.es';
     } catch (err) { msg.textContent = 'No se ha podido enviar. Prueba otra vez o escríbenos a hola@versowear.es'; }
   });
