@@ -91,6 +91,7 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;b
 textarea{resize:vertical;min-height:80px}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:2px}
 input[type=file]{padding:10px}
+input[type=range]{padding:0;min-height:0;height:32px;background:none;border:0;accent-color:var(--acc)}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--dim)}
 .chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--acc)}
 .res{display:grid;gap:6px;margin-top:8px}
@@ -118,6 +119,7 @@ input[type=file]{padding:10px}
       </div>
       <div><label for="spotify">Enlace de Spotify de la canción <span>(opcional, si no lo buscamos nosotros)</span></label><input id="spotify" name="spotify" type="url" placeholder="https://open.spotify.com/... (opcional)"></div>
       <div><label for="portada">Portada <span>(opcional, solo para ver la vista previa)</span></label><input id="portada" type="file" accept="image/*"></div>
+      <div><label for="tam">Tamaño del nombre <span>(si no te convence, ajústalo)</span></label><input id="tam" name="tamano_nombre" type="range" min="60" max="100" value="100"></div>
       <div><label for="verso">Tu verso favorito <span>(máximo 3 líneas)</span></label><textarea id="verso" name="verso" maxlength="90" required></textarea></div>
       <div class="row2">
         <div><label for="minuto">El segundo exacto que te hizo vibrar</label><input id="minuto" name="minuto" placeholder="0:00" inputmode="numeric" maxlength="5" required></div>
@@ -287,6 +289,15 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
     return out;
   };
 
+  // Ajusta textos para que no se salgan de la espalda
+  const fitSvg = (sv, mult = 1) => {
+    const q = (n) => sv.querySelector('#' + n + ',[data-k="' + n + '"]');
+    const fit = (el, base, max, maxW) => { if (!el || !el.textContent) return; el.setAttribute('font-size', base); const w = el.getComputedTextLength(); if (!w) return; el.setAttribute('font-size', Math.round(Math.min(max, base * maxW / w))); };
+    fit(q('pArt'), 100, 170 * mult, 680 * mult);
+    q('pVerso').querySelectorAll('text').forEach(t => fit(t, 33, 33, 620));
+    fit(q('pSong'), 20, 20, 300);
+  };
+
   // Ejemplos extra: se pintan solos con la portada de iTunes. Para añadir uno, añade una línea aquí.
   const EXTRA = [
     { art: 'Rüfüs Du Sol', song: 'Innerbloom', verso: 'If you want me / If you need me / I\'m yours', min: '5:46', q: 'Rufus Du Sol Innerbloom' },
@@ -309,8 +320,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
     const h3 = document.createElement('h3'); h3.textContent = e.art + ' · ' + e.min;
     const p = document.createElement('p'); p.textContent = e.song + ' · camiseta negra';
     card.append(sv, h3, p); grid.appendChild(card);
-    const a = k('pArt'); a.setAttribute('font-size', 100);
-    const w = a.getComputedTextLength() || 600; a.setAttribute('font-size', Math.min(170, Math.round(100 * 700 / w)));
+    fitSvg(sv);
     const cb = 'vwEx' + i;
     const s = document.createElement('script');
     window[cb] = (d) => { delete window[cb]; s.remove(); const r = (d.results || [])[0]; if (!r) return;
@@ -360,22 +370,17 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
       g.appendChild(el);
     });
 
-    // Ajusta el tamaño si el artista es muy largo
-    const len = $('pArt').textContent.length;
-    const art = $('pArt');
-    art.setAttribute('font-size', 100);
-    const wArt = art.getComputedTextLength() || 600;
-    art.setAttribute('font-size', Math.min(170, Math.round(100 * 700 / wArt)));
-
     const typed = ['artista', 'cancion', 'verso', 'minuto'].some(id => $(id).value.trim()) || $('pImg').getAttribute('href');
     if (typed && !showEx) { $('ex').hidden = true; $('shirt').removeAttribute('hidden'); $('tog').hidden = false; }
+    fitSvg($('shirt'), +$('tam').value / 100);
 
     if (typed && !showEx) $('pNote').textContent = $('color').value === 'blanca'
       ? 'La vista previa sale en negra. La tuya irá en blanca con las letras en negro.'
       : 'Vista previa orientativa. El diseño final te lo mandamos nosotros.';
   };
 
-  ['artista', 'cancion', 'verso', 'minuto', 'color'].forEach(id => $(id).addEventListener('input', draw));
+  ['artista', 'cancion', 'verso', 'minuto', 'color', 'tam'].forEach(id => $(id).addEventListener('input', draw));
+  if (document.fonts) document.fonts.ready.then(() => { document.querySelectorAll('svg[data-ex]').forEach(s => fitSvg(s)); draw(); });
   $('color').addEventListener('change', draw);
 
   // Minuto: formato m:ss
