@@ -117,6 +117,7 @@ input[type=range]{padding:0;min-height:0;height:32px;background:none;border:0;ac
         <div><label for="artista">Artista</label><input id="artista" name="artista" maxlength="30" required></div>
         <div><label for="cancion">Canción</label><input id="cancion" name="cancion" maxlength="30" required></div>
       </div>
+      <p class="small" id="editar" hidden style="margin:-4px 0 0">Puedes cambiar el artista y la canción como quieras: por ejemplo, dejar solo un nombre para que salga más grande. La portada se queda.</p>
       <div><label for="spotify">Enlace de Spotify de la canción <span>(opcional, si no lo buscamos nosotros)</span></label><input id="spotify" name="spotify" type="url" placeholder="https://open.spotify.com/... (opcional)"></div>
       <div><label for="portada">Portada <span>(opcional, solo para ver la vista previa)</span></label><input id="portada" type="file" accept="image/*"></div>
       <div><label for="tam">Tamaño del nombre <span>(si no te convence, ajústalo)</span></label><input id="tam" name="tamano_nombre" type="range" min="60" max="100" value="100"></div>
@@ -417,13 +418,14 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
       b.addEventListener('click', () => {
         const big = r.artworkUrl100.replace(/\/\d+x\d+bb/, '/1200x1200bb');
         $('artista').value = r.artistName.slice(0, 30);
-        $('cancion').value = r.trackName.replace(/\s*\(.*?\)\s*/g, ' ').trim().slice(0, 30);
+        $('cancion').value = r.trackName.replace(/\s*[\(\[].*?[\)\]]\s*/g, ' ').replace(/\s+-\s+.*$/, '').trim().slice(0, 30);
         $('portadaUrl').value = big;
         $('disco').value = r.collectionName;
         $('pImg').setAttribute('href', big);
         $('pPh').style.display = 'none';
         box.textContent = '';
         $('busca').value = r.artistName + ' · ' + r.trackName;
+        $('editar').hidden = false;
         draw();
       });
       box.appendChild(b);
