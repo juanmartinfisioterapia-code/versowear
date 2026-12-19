@@ -74,7 +74,7 @@ nav ul a:hover{color:var(--ink)}
 .carw{position:relative}
 .car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;scrollbar-width:none;overscroll-behavior-x:contain}
 .car::-webkit-scrollbar{display:none}
-.prev .car img{flex:0 0 100%;width:100%;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:center;border-radius:0}
+.prev .car>*{flex:0 0 100%;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:center;border-radius:0}
 .carb{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 .carb.l{left:10px}.carb.r{right:10px}
 .carb:focus-visible{outline:2px solid var(--acc)}
@@ -172,7 +172,7 @@ input[type=file]{padding:10px}
 .band p.sub{color:var(--dim);max-width:40em;margin:0 0 32px;font-size:17px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;max-width:900px}
 .card{background:var(--bg2);border-radius:14px;padding:18px}
-.card img{width:100%;height:auto;display:block;border-radius:10px}
+.card img,.card svg{width:100%;height:auto;display:block;border-radius:10px}
 .card h3{font-size:18px;margin:12px 0 4px}
 .card p{margin:0;color:var(--dim);font-size:15px}
 </style>
@@ -287,8 +287,39 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
     return out;
   };
 
+  // Ejemplos extra: se pintan solos con la portada de iTunes. Para añadir uno, añade una línea aquí.
+  const EXTRA = [
+    { art: 'Fisher', song: 'Losing It', verso: "I'M LOSING IT", min: '0:14', q: 'Fisher Losing It' },
+  ];
+  const grid = document.querySelector('#disenos .grid2');
+  EXTRA.forEach((e, i) => {
+    const sv = $('shirt').cloneNode(true);
+    sv.removeAttribute('hidden'); sv.removeAttribute('id'); sv.dataset.ex = i;
+    sv.setAttribute('aria-label', 'Camiseta negra con el diseño de ' + e.art + ', ' + e.song + ', segundo ' + e.min + ', vista de espalda');
+    sv.querySelectorAll('[id]').forEach(n => { if (n.tagName !== 'filter') { n.dataset.k = n.id; n.removeAttribute('id'); } });
+    const k = (n) => sv.querySelector('[data-k="' + n + '"]');
+    k('pArt').textContent = e.art.toUpperCase();
+    k('pSong').textContent = e.song.toUpperCase();
+    k('pMin').textContent = e.min;
+    const g = k('pVerso'); g.textContent = '';
+    lines(e.verso).forEach((t, j) => { const el = document.createElementNS(SVGNS, 'text'); el.setAttribute('x', 525); el.setAttribute('y', 1052 + j * 42); el.textContent = t; g.appendChild(el); });
+    const card = document.createElement('div'); card.className = 'card';
+    const h3 = document.createElement('h3'); h3.textContent = e.art + ' · ' + e.min;
+    const p = document.createElement('p'); p.textContent = e.song + ' · camiseta negra';
+    card.append(sv, h3, p); grid.appendChild(card);
+    const a = k('pArt'); a.setAttribute('font-size', 100);
+    const w = a.getComputedTextLength() || 600; a.setAttribute('font-size', Math.min(150, Math.round(100 * 640 / w)));
+    const cb = 'vwEx' + i;
+    const s = document.createElement('script');
+    window[cb] = (d) => { delete window[cb]; s.remove(); const r = (d.results || [])[0]; if (!r) return;
+      const url = r.artworkUrl100.replace('100x100bb', '600x600bb');
+      document.querySelectorAll('svg[data-ex="' + i + '"]').forEach(x => { x.querySelector('[data-k="pImg"]').setAttribute('href', url); x.querySelector('[data-k="pPh"]').style.display = 'none'; }); };
+    s.src = 'https://itunes.apple.com/search?entity=song&limit=1&country=ES&term=' + encodeURIComponent(e.q) + '&callback=' + cb;
+    document.body.appendChild(s);
+  });
+
   const car = $('car'), cards = [...document.querySelectorAll('#disenos .card')];
-  cards.slice(1).forEach(c => { const im = c.querySelector('img').cloneNode(); im.removeAttribute('loading'); car.appendChild(im); });
+  cards.slice(1).forEach(c => { const im = c.querySelector('img, svg').cloneNode(true); im.removeAttribute('loading'); car.appendChild(im); });
   const nS = car.children.length;
   $('dots').innerHTML = '<i></i>'.repeat(nS);
   if (nS < 2) { $('carL').hidden = true; $('carR').hidden = true; }
