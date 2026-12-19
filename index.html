@@ -37,13 +37,16 @@ nav{border-bottom:1px solid var(--line)}
 nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .logo{font-stretch:125%;font-weight:900;font-size:20px;letter-spacing:.02em;text-decoration:none}
 .logo b{color:var(--acc)}
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo .mono{font-family:Archivo,sans-serif!important;font-weight:900;font-stretch:125%;font-size:15px;line-height:.92;letter-spacing:0;text-align:center;border-bottom:3px solid var(--acc);padding-bottom:3px}
+.logo .dom{font-size:20px}
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
 nav ul a{text-decoration:none;color:var(--dim)}
 nav ul a:hover{color:var(--ink)}
 @media(max-width:600px){nav ul li:not(:last-child){display:none}}
 </style>
 <nav><div class="w">
-  <a class="logo" href="#">VERSOWEAR<b>.ES</b></a>
+  <a class="logo" href="#" aria-label="Versowear"><span class="mono">VRS<br>WR</span><span class="dom">VERSOWEAR<b>.ES</b></span></a>
   <ul>
     <li><a href="#disenos">Ejemplos</a></li>
     <li><a href="#suena">El sonido</a></li>
