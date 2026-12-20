@@ -121,7 +121,7 @@ input[type=range]{padding:0;min-height:0;height:32px;background:none;border:0;ac
       <div><label for="spotify">Enlace de Spotify de la canción <span>(opcional, si no lo buscamos nosotros)</span></label><input id="spotify" name="spotify" type="url" placeholder="https://open.spotify.com/... (opcional)"></div>
       <div><label for="portada">Portada <span>(opcional, solo para ver la vista previa)</span></label><input id="portada" type="file" accept="image/*"></div>
       <div><label for="tam">Tamaño del nombre <span>(desliza: más pequeño o más grande)</span></label><input id="tam" name="tamano_nombre" type="range" min="60" max="125" value="100"></div>
-      <div><label for="verso">Tu verso favorito <span>(hasta 4 líneas; pulsa Intro para cambiar de línea)</span></label><textarea id="verso" name="verso" maxlength="160" required></textarea></div>
+      <div><label for="verso">Tu verso favorito <span>(hasta 4 líneas; pulsa Intro para cambiar de línea)</span></label><textarea id="verso" name="verso" maxlength="160" required></textarea><a id="verLetra" class="small" href="#" target="_blank" rel="noopener" hidden style="display:inline-block;margin-top:6px;color:var(--acc)">Ver la letra en letras.com ↗</a></div>
       <div class="row2">
         <div><label for="minuto">El segundo exacto que te hizo vibrar</label><input id="minuto" name="minuto" placeholder="0:00" inputmode="numeric" maxlength="5" required></div>
         <div><label for="color">Camiseta</label><select id="color" name="color"><option value="negra">Negra</option><option value="blanca">Blanca</option></select></div>
@@ -405,6 +405,9 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
     const typed = ['artista', 'cancion', 'verso', 'minuto'].some(id => $(id).value.trim()) || $('pImg').getAttribute('href');
     if (typed && !showEx) { $('ex').hidden = true; $('shirt').removeAttribute('hidden'); $('tog').hidden = false; }
     setBase($('shirt'), $('modelo').value, $('color').value);
+    const qa = ($('artista').value + ' ' + $('cancion').value).trim();
+    $('verLetra').hidden = !qa;
+    if (qa) $('verLetra').href = 'https://www.google.com/search?q=' + encodeURIComponent(qa + ' letra site:letras.com');
     fitSvg($('shirt'), +$('tam').value / 100);
 
     if (typed && !showEx) $('pNote').textContent = 'Vista previa orientativa. El diseño final te lo mandamos nosotros.';
