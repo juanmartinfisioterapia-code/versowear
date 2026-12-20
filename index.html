@@ -121,7 +121,7 @@ input[type=range]{padding:0;min-height:0;height:32px;background:none;border:0;ac
       <div><label for="spotify">Enlace de Spotify de la canción <span>(opcional, si no lo buscamos nosotros)</span></label><input id="spotify" name="spotify" type="url" placeholder="https://open.spotify.com/... (opcional)"></div>
       <div><label for="portada">Portada <span>(opcional, solo para ver la vista previa)</span></label><input id="portada" type="file" accept="image/*"></div>
       <div><label for="tam">Tamaño del nombre <span>(si no te convence, ajústalo)</span></label><input id="tam" name="tamano_nombre" type="range" min="60" max="100" value="100"></div>
-      <div><label for="verso">Tu verso favorito <span>(máximo 3 líneas)</span></label><textarea id="verso" name="verso" maxlength="90" required></textarea></div>
+      <div><label for="verso">Tu verso favorito <span>(hasta 4 líneas; pulsa Intro para cambiar de línea)</span></label><textarea id="verso" name="verso" maxlength="120" required></textarea></div>
       <div class="row2">
         <div><label for="minuto">El segundo exacto que te hizo vibrar</label><input id="minuto" name="minuto" placeholder="0:00" inputmode="numeric" maxlength="5" required></div>
         <div><label for="color">Camiseta</label><select id="color" name="color"><option value="negra">Negra</option><option value="blanca">Blanca</option></select></div>
@@ -277,16 +277,16 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
   // Parte el verso en un máximo de 3 líneas de unos 24 caracteres
   const lines = txt => {
     const parts = txt.split(/\n|\s\/\s/).map(s => s.trim().toUpperCase()).filter(Boolean);
-    if (parts.length > 1) return parts.slice(0, 3).map(s => s.slice(0, 26));
+    if (parts.length > 1) return parts.slice(0, 4).map(s => s.slice(0, 26));
     const words = txt.trim().toUpperCase().split(/\s+/).filter(Boolean);
     const out = [];
     let cur = '';
     for (const w of words) {
       if ((cur + ' ' + w).trim().length > 24) { if (cur) out.push(cur); cur = w; }
       else cur = (cur + ' ' + w).trim();
-      if (out.length === 3) break;
+      if (out.length === 4) break;
     }
-    if (cur && out.length < 3) out.push(cur);
+    if (cur && out.length < 4) out.push(cur);
     return out;
   };
 
@@ -295,10 +295,15 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
     const q = (n) => sv.querySelector('#' + n + ',[data-k="' + n + '"]');
     const fit = (el, base, max, maxW) => { if (!el || !el.textContent) return; el.setAttribute('font-size', base); const w = el.getComputedTextLength(); if (!w) return; el.setAttribute('font-size', Math.round(Math.min(max, base * maxW / w))); };
     fit(q('pArt'), 100, 170 * mult, 680 * mult);
-    q('pVerso').querySelectorAll('text').forEach(t => fit(t, 33, 33, 620));
     fit(q('pSong'), 20, 20, 300);
-    const nV = Math.max(1, q('pVerso').children.length);
-    q('pFoot').setAttribute('transform', 'translate(0 ' + ((nV - 3) * 42 + 24) + ')');
+    // Verso: poco texto = letra grande; mucho texto = letra pequeña
+    const vt = [...q('pVerso').querySelectorAll('text')];
+    const nV = Math.max(1, vt.length);
+    const fsV = [44, 38, 33, 28][nV - 1] || 28;
+    const lh = Math.round(fsV * 1.24);
+    vt.forEach((t, i) => { t.setAttribute('y', 1030 + fsV + i * lh); fit(t, fsV, fsV, 600); });
+    const last = 1030 + fsV + (nV - 1) * lh;
+    q('pFoot').setAttribute('transform', 'translate(0 ' + (last + 60 - 1210) + ')');
   };
 
   // Ejemplos extra: se pintan solos con la portada de iTunes. Para añadir uno, añade una línea aquí.
