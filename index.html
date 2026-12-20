@@ -146,7 +146,7 @@ input[type=range]{padding:0;min-height:0;height:32px;background:none;border:0;ac
   <div class="prev">
     <div id="ex" class="carw"><div class="car" id="car"></div><button type="button" class="carb l" id="carL" aria-label="Ejemplo anterior">‹</button><button type="button" class="carb r" id="carR" aria-label="Ejemplo siguiente">›</button><div class="dots" id="dots" aria-hidden="true"></div></div>
     <svg id="shirt" hidden viewBox="0 0 1086 1448" role="img" aria-label="Vista previa de la espalda de tu camiseta puesta">
-      <image id="pBase" href="img/versowear-img/versowear-img/base-chica-negra.jpg" x="0" y="0" width="1086" height="1448" preserveAspectRatio="xMidYMid slice"/>
+      <image id="pBase" href="img/versowear-img./versowear-img/base-chica-negra.jpg" x="0" y="0" width="1086" height="1448" preserveAspectRatio="xMidYMid slice"/>
       <defs><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.45"/></filter><filter id="bn" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.15" intercept="-0.06"/><feFuncG type="linear" slope="1.15" intercept="-0.06"/><feFuncB type="linear" slope="1.15" intercept="-0.06"/></feComponentTransfer></filter></defs>
       <g id="pDz" class="dz" font-family="Archivo, 'Arial Black', Arial, sans-serif" style="font-stretch:125%" fill="#ecebe6" text-anchor="middle" filter="url(#ink)" opacity=".95">
         <text id="pArt" x="525" y="588" font-weight="900" font-size="72" letter-spacing="1">ARTISTA</text>
@@ -296,7 +296,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 
   // Foto base: chica/chico y camiseta negra/blanca
   const setBase = (sv, mo, co) => {
-    sv.querySelector('#pBase,[data-k="pBase"]').setAttribute('href', 'img/versowear-img/versowear-img/base-' + mo + '-' + co + '.jpg');
+    sv.querySelector('#pBase,[data-k="pBase"]').setAttribute('href', 'img/versowear-img./versowear-img/base-' + mo + '-' + co + '.jpg');
     sv.classList.toggle('blanca', co === 'blanca');
     sv.querySelector('#pDz,[data-k="pDz"]').setAttribute('transform', mo === 'chico' ? 'translate(18 -6)' : '');
   };
