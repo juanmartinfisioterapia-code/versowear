@@ -111,41 +111,64 @@ input[type=range]{padding:0;min-height:0;height:32px;background:none;border:0;ac
     <p class="sub">¿Recuerdas el segundo exacto que te hizo vibrar? Elige la canción y lo llevamos a tu espalda, con la portada del disco y tu verso favorito.</p>
     <p class="small" style="margin:-12px 0 24px">No es merch oficial. Son diseños hechos por fans, sin relación con los artistas ni con sus discográficas.</p>
     <form id="order" class="fields" novalidate>
-      <div class="buscar"><label for="busca">Busca tu canción <span>(artista y título)</span></label><input id="busca" type="search" autocomplete="off" placeholder="Ej: Fatboy Slim Right Here">
-        <div id="resultados" class="res" role="listbox" aria-label="Canciones encontradas"></div>
-        <input type="hidden" id="portadaUrl" name="portada_url"><input type="hidden" id="disco" name="disco"></div>
-      <div class="row2">
-        <div><label for="artista">Artista</label><input id="artista" name="artista" maxlength="30" required></div>
-        <div><label for="cancion">Canción</label><input id="cancion" name="cancion" maxlength="30" required></div>
+      <div class="pasos" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <p class="ptit" id="ptit" aria-live="polite">Paso 1 de 4 · Tu canción</p>
+
+      <div class="paso" data-p="1">
+        <div class="buscar"><label for="busca">Busca tu canción <span>(artista y título, y pulsa Intro)</span></label><input id="busca" type="search" autocomplete="off" enterkeyhint="search" placeholder="Ej: Fatboy Slim Right Here">
+          <div id="resultados" class="res" role="listbox" aria-label="Canciones encontradas"></div>
+          <input type="hidden" id="portadaUrl" name="portada_url"><input type="hidden" id="disco" name="disco"></div>
+        <div class="row2">
+          <div><label for="artista">Artista</label><input id="artista" name="artista" maxlength="30" required></div>
+          <div><label for="cancion">Canción</label><input id="cancion" name="cancion" maxlength="30" required></div>
+        </div>
+        <p class="small" id="editar" hidden style="margin:-4px 0 0">Puedes cambiar el artista y la canción como quieras: por ejemplo, dejar solo un nombre para que salga más grande. La portada se queda.</p>
+        <details class="mas"><summary>Más opciones</summary>
+          <div class="fields" style="margin-top:14px">
+            <div><label for="tam">Tamaño del nombre <span>(desliza: más pequeño o más grande)</span></label><input id="tam" name="tamano_nombre" type="range" min="60" max="125" value="100"></div>
+            <div><label for="spotify">Enlace de Spotify de la canción <span>(si no la encuentras en el buscador)</span></label><input id="spotify" name="spotify" type="url" placeholder="https://open.spotify.com/..."></div>
+            <div><label for="portada">Portada <span>(solo para ver la vista previa)</span></label><input id="portada" type="file" accept="image/*"></div>
+          </div>
+        </details>
+        <div class="nav2"><button type="button" class="btn sig" data-ir="2">Siguiente</button></div>
       </div>
-      <p class="small" id="editar" hidden style="margin:-4px 0 0">Puedes cambiar el artista y la canción como quieras: por ejemplo, dejar solo un nombre para que salga más grande. La portada se queda.</p>
-      <div><label for="spotify">Enlace de Spotify de la canción <span>(opcional, si no lo buscamos nosotros)</span></label><input id="spotify" name="spotify" type="url" placeholder="https://open.spotify.com/... (opcional)"></div>
-      <div><label for="portada">Portada <span>(opcional, solo para ver la vista previa)</span></label><input id="portada" type="file" accept="image/*"></div>
-      <div><label for="tam">Tamaño del nombre <span>(desliza: más pequeño o más grande)</span></label><input id="tam" name="tamano_nombre" type="range" min="60" max="125" value="100"></div>
-      <div><label for="verso">Tu verso favorito <span>(hasta 4 líneas; pulsa Intro para cambiar de línea)</span></label><textarea id="verso" name="verso" maxlength="160" required></textarea><a id="verLetra" class="small" href="#" target="_blank" rel="noopener" hidden style="display:inline-block;margin-top:6px;color:var(--acc)">Ver la letra en letras.com ↗</a></div>
-      <div class="row2">
-        <div><label for="minuto">El segundo exacto que te hizo vibrar</label><input id="minuto" name="minuto" placeholder="0:00" inputmode="numeric" maxlength="5" required></div>
-        <div><label for="color">Camiseta</label><select id="color" name="color"><option value="negra">Negra</option><option value="blanca">Blanca</option></select></div>
+
+      <div class="paso" data-p="2" hidden>
+        <div><label for="verso">Tu verso favorito <span>(hasta 4 líneas; Intro para cambiar de línea)</span></label><textarea id="verso" name="verso" maxlength="160" required></textarea>
+          <div class="vbar"><span id="vCount">0 / 4 líneas</span><a id="verLetra" href="#" target="_blank" rel="noopener" hidden>Ver la letra ↗</a></div>
+          <button type="button" class="ghost" id="sinVerso" aria-pressed="false">Sin verso (tema sin letra)</button><input type="hidden" id="sinv" name="sin_verso" value="no"></div>
+        <div><label for="minuto">El segundo exacto que te hizo vibrar</label><input id="minuto" name="minuto" placeholder="0:00" inputmode="numeric" maxlength="5" required>
+          <div class="vbar"><span id="durNote"></span><a id="oirSp" href="#" target="_blank" rel="noopener" hidden>▶ Escúchala en Spotify ↗</a></div></div>
+        <div class="nav2"><button type="button" class="ghost atr" data-ir="1">Atrás</button><button type="button" class="btn sig" data-ir="3">Siguiente</button></div>
+      </div>
+
+      <div class="paso" data-p="3" hidden>
+        <div class="row2">
+          <div><label for="color">Camiseta</label><select id="color" name="color"><option value="negra">Negra</option><option value="blanca">Blanca</option></select></div>
+          <div><label for="talla">Talla</label><select id="talla" name="talla"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
+        </div>
         <div><label for="modelo">Verla en <span>(solo vista previa)</span></label><select id="modelo"><option value="chica">Chica</option><option value="chico">Chico</option></select></div>
+        <div class="nav2"><button type="button" class="ghost atr" data-ir="2">Atrás</button><button type="button" class="btn sig" data-ir="4">Siguiente</button></div>
       </div>
-      <div class="row2">
-        <div><label for="talla">Talla</label><select id="talla" name="talla"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
+
+      <div class="paso" data-p="4" hidden>
         <div><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+        <div class="row2">
+          <div><label for="tel">Móvil con Bizum <span>(para el pago)</span></label><input id="tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="600 000 000" required></div>
+          <div><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="uso" name="uso_personal" value="si" required> Pido esta camiseta para uso personal, no para revenderla.</label>
+        <label class="chk"><input type="checkbox" id="priv" name="acepta_privacidad" value="si" required> He leído y acepto el <a href="#legal">aviso legal, la privacidad y las condiciones de venta</a>.</label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <button class="btn" type="submit">Enviar mi diseño · 35 <span class="eur">€</span></button>
+        <div class="msg" id="msg" role="status"></div>
+        <p class="small">No pagas nada ahora. Primero te mandamos el diseño y, cuando te guste, te enviamos una solicitud de Bizum de 35 € a tu móvil. Solo aceptas y listo.</p>
+        <div class="nav2"><button type="button" class="ghost atr" data-ir="3">Atrás</button></div>
       </div>
-      <div class="row2">
-        <div><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required></div>
-        <div><label for="tel">Móvil con Bizum <span>(para el pago)</span></label><input id="tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="600 000 000" required></div>
-      </div>
-      <label class="chk"><input type="checkbox" id="uso" name="uso_personal" value="si" required> Pido esta camiseta para uso personal, no para revenderla.</label>
-      <label class="chk"><input type="checkbox" id="priv" name="acepta_privacidad" value="si" required> He leído y acepto el <a href="#legal">aviso legal, la privacidad y las condiciones de venta</a>.</label>
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <button class="btn" type="submit">Enviar mi diseño · 35 <span class="eur">€</span></button>
-      <div class="msg" id="msg" role="status"></div>
-      <p class="small">No pagas nada ahora. Primero te mandamos el diseño y, cuando te guste, te enviamos una solicitud de Bizum de 35 € a tu móvil. Solo aceptas y listo.</p>
     </form>
   </div>
   <div class="prev">
-    <div id="ex" class="carw"><div class="car" id="car"></div><button type="button" class="carb l" id="carL" aria-label="Ejemplo anterior">‹</button><button type="button" class="carb r" id="carR" aria-label="Ejemplo siguiente">›</button><div class="dots" id="dots" aria-hidden="true"></div></div>
+    <div id="ex" class="carw"><div class="car" id="car"></div><button type="button" class="carb l" id="carL" aria-label="Ejemplo anterior">‹</button><button type="button" class="carb r" id="carR" aria-label="Ejemplo siguiente">›</button><div class="dots" id="dots" aria-hidden="true"></div><button type="button" class="btn quiero" id="quiero">La quiero así</button></div>
     <svg id="shirt" hidden viewBox="0 0 1086 1448" role="img" aria-label="Vista previa de la espalda de tu camiseta puesta">
       <g id="pFlat" style="display:none"><defs><filter id="tds" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-opacity=".35"/></filter><filter id="tkn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs><rect class="fbg" width="1086" height="1448"/><g transform="translate(-18 70)"><path class="tee" filter="url(#tds)" d="M300 230 Q400 205 470 200 Q543 236 616 200 Q686 205 786 230 L1010 420 Q1030 440 1010 470 L905 600 L835 545 L840 1330 Q543 1352 246 1330 L251 545 L181 600 L76 470 Q56 440 76 420 Z"/><path class="tee" filter="url(#tkn)" d="M300 230 Q400 205 470 200 Q543 236 616 200 Q686 205 786 230 L1010 420 Q1030 440 1010 470 L905 600 L835 545 L840 1330 Q543 1352 246 1330 L251 545 L181 600 L76 470 Q56 440 76 420 Z"/><path d="M470 200 Q543 236 616 200" fill="none" class="tcol" stroke-width="16"/><path d="M76 420 L251 545 M1010 420 L835 545" stroke="#000" stroke-opacity=".15" stroke-width="4" fill="none"/></g></g>
       <image id="pBase" href="img/versowear-img./versowear-img/base-chica-negra.jpg" x="0" y="0" width="1086" height="1448" preserveAspectRatio="xMidYMid slice"/>
@@ -321,6 +344,16 @@ input:focus,select:focus,textarea:focus{outline:0!important;border-color:var(--i
 .legal summary{font-size:11px;letter-spacing:.18em;text-transform:uppercase}
 footer{font-size:10px!important;letter-spacing:.16em;text-transform:uppercase}
 #dentro .card svg{aspect-ratio:3/4;height:auto}
+.pasos{display:flex;gap:6px}.pasos i{flex:1;height:3px;background:var(--line)}.pasos i.on{background:var(--acc)}
+.ptit{font:400 10.5px Michroma,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:-4px 0 0}
+.paso{display:grid;gap:16px}
+.nav2{display:flex;gap:10px;margin-top:6px}.nav2 .btn{flex:1}
+.ghost{font:400 10.5px Michroma,sans-serif;letter-spacing:.16em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--dim);padding:12px 16px;min-height:46px;cursor:pointer}
+.ghost:hover{color:var(--ink);border-color:#555}#sinVerso{margin-top:10px}#sinVerso[aria-pressed=true]{border-color:var(--acc);color:var(--ink)}
+.vbar{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--dim);margin-top:6px}.vbar a{color:var(--acc);text-decoration:none}
+.mas summary{cursor:pointer;font:400 10.5px Michroma,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);display:inline-block;padding:10px 14px;list-style:none}.mas summary::-webkit-details-marker{display:none}.mas[open] summary{color:var(--ink)}
+.btn.quiero{width:100%;margin-top:14px;background:var(--acc)!important;color:#fff!important}.btn.quiero:hover{background:#fff!important;color:#0a0a0a!important}
+textarea:disabled{opacity:.35}
 #disenos{position:absolute!important;left:-10000px;top:0;width:1100px;visibility:hidden;pointer-events:none}
 .eur{font-family:Archivo,sans-serif!important;font-weight:700;letter-spacing:0}
 .tick span{flex:none}
@@ -514,7 +547,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
       img.src = r.artworkUrl100; img.alt = '';
       const txt = document.createElement('span');
       const t1 = document.createElement('b'); t1.textContent = r.trackName;
-      const t2 = document.createElement('small'); t2.textContent = r.artistName + ' · ' + r.collectionName;
+      const t2 = document.createElement('small'); t2.textContent = r.artistName + ' · ' + r.collectionName + (r.releaseDate ? ' · ' + r.releaseDate.slice(0, 4) : '') + (r.trackTimeMillis ? ' · ' + mmss(Math.round(r.trackTimeMillis / 1000)) : '');
       txt.append(t1, t2); b.append(img, txt);
       b.addEventListener('click', () => {
         const big = r.artworkUrl100.replace(/\/\d+x\d+bb/, '/1200x1200bb');
@@ -527,6 +560,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
         box.textContent = '';
         $('busca').value = r.artistName + ' · ' + r.trackName;
         $('editar').hidden = false;
+        dur = Math.round((r.trackTimeMillis || 0) / 1000); miraSeg();
         draw();
       });
       box.appendChild(b);
@@ -547,25 +581,105 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     tBusca = setTimeout(() => busca(q), 400);
   });
 
+
+  // ---- Creación rápida: pasos, "La quiero así", verso, segundo ----
+  let paso = 1, dur = 0, sinV = false;
+  const NOMBRES = ['', 'Tu canción', 'Tu verso y el segundo', 'Tu camiseta', 'Tus datos'];
+  const irPaso = (n, scroll) => {
+    paso = n;
+    document.querySelectorAll('#order .paso').forEach(p => { p.hidden = +p.dataset.p !== n; });
+    document.querySelectorAll('#order .pasos i').forEach((x, i) => x.classList.toggle('on', i < n));
+    $('ptit').textContent = 'Paso ' + n + ' de 4 · ' + NOMBRES[n];
+    if (scroll) $('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const fo = el => { const p = el.closest('.paso'); if (p) irPaso(+p.dataset.p); el.focus(); };
+  const mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const okPaso = n => {
+    const msg = $('msg');
+    if (n === 1) { const m = ['artista', 'cancion'].find(id => !$(id).value.trim()); if (m) { fo($(m)); $(m).placeholder = 'Rellena este campo'; return false; } }
+    if (n === 2) {
+      if (!sinV && !$('verso').value.trim()) { fo($('verso')); $('verso').placeholder = 'Escribe tu verso o pulsa "Sin verso"'; return false; }
+      if (!/^\d{1,2}:[0-5]\d$/.test($('minuto').value)) { fo($('minuto')); $('durNote').textContent = 'Ponlo así: 1:17'; return false; }
+    }
+    return true;
+  };
+  document.querySelectorAll('#order [data-ir]').forEach(b => b.addEventListener('click', () => {
+    const n = +b.dataset.ir;
+    if (n > paso && !okPaso(paso)) return;
+    irPaso(n, true);
+  }));
+
+  // Botón "La quiero así": copia el ejemplo del carrusel al formulario
+  $('quiero').addEventListener('click', () => {
+    const sv = car.children[carI]; if (!sv) return;
+    const e = EXTRA[+sv.dataset.ex]; if (!e) return;
+    $('artista').value = e.art; $('cancion').value = e.song;
+    sinV = !e.verso; $('sinVerso').setAttribute('aria-pressed', sinV); $('sinv').value = sinV ? 'si' : 'no';
+    $('verso').disabled = sinV; $('verso').value = e.verso.split(' / ').join('\n');
+    $('minuto').value = e.min; $('modelo').value = e.mo; $('color').value = e.co;
+    const img = sv.querySelector('[data-k="pImg"]').getAttribute('href');
+    if (img) { $('portadaUrl').value = img; $('pImg').setAttribute('href', img); $('pPh').style.display = 'none'; }
+    $('editar').hidden = false; dur = 0; $('durNote').textContent = '';
+    cuenta(); draw(); irPaso(2, true);
+  });
+
+  // Intro en el buscador elige el primer resultado
+  $('busca').addEventListener('keydown', ev => {
+    if (ev.key !== 'Enter') return;
+    ev.preventDefault();
+    const b = $('resultados').querySelector('button');
+    if (b) b.click(); else { clearTimeout(tBusca); const q = $('busca').value.trim(); if (q.length > 2) busca(q); }
+  });
+
+  // Verso: limpia lo que se pega de webs de letras y cuenta líneas
+  const limpia = t => t.replace(/\[[^\]]*\]/g, '').replace(/\((x|×)\s*\d+\)/gi, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '')
+    .split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 4).join('\n');
+  const cuenta = () => { const n = sinV ? 0 : lines($('verso').value).length; $('vCount').textContent = sinV ? 'Sin verso' : n + ' / 4 líneas'; };
+  $('verso').addEventListener('paste', () => setTimeout(() => { $('verso').value = limpia($('verso').value); cuenta(); draw(); }, 0));
+  $('verso').addEventListener('input', cuenta);
+  $('sinVerso').addEventListener('click', () => {
+    sinV = !sinV; $('sinVerso').setAttribute('aria-pressed', sinV); $('sinv').value = sinV ? 'si' : 'no';
+    $('verso').disabled = sinV; if (sinV) $('verso').value = '';
+    cuenta(); draw();
+  });
+
+  // Segundo: avisa si pasa de lo que dura la canción y enlaza a Spotify
+  const miraSeg = () => {
+    const m = $('minuto').value.match(/^(\d{1,2}):([0-5]\d)$/);
+    if (!m || !dur) { if (!m) $('durNote').textContent = dur ? 'La canción dura ' + mmss(dur) : ''; return; }
+    const s = +m[1] * 60 + +m[2];
+    $('durNote').textContent = s > dur ? 'Ojo: la canción dura ' + mmss(dur) : 'La canción dura ' + mmss(dur) + ' ✓';
+    $('durNote').style.color = s > dur ? 'var(--acc)' : '';
+  };
+  $('minuto').addEventListener('input', miraSeg);
+  const enlaces = () => {
+    const qa = ($('artista').value + ' ' + $('cancion').value).trim();
+    $('oirSp').hidden = !qa; if (qa) $('oirSp').href = 'https://open.spotify.com/search/' + encodeURIComponent(qa);
+  };
+  ['artista', 'cancion'].forEach(id => $(id).addEventListener('input', enlaces));
+  $('resultados').addEventListener('click', () => setTimeout(enlaces, 0));
+  $('quiero').addEventListener('click', enlaces);
+  cuenta(); enlaces();
+
   draw();
   if (document.fonts) document.fonts.ready.then(draw);
 
   $('order').addEventListener('submit', async e => {
     e.preventDefault();
     const f = e.target, msg = $('msg');
-    const need = ['artista', 'cancion', 'verso', 'minuto', 'nombre', 'correo', 'tel'];
+    const need = ['artista', 'cancion', 'verso', 'minuto', 'nombre', 'correo', 'tel'].filter(id => !(id === 'verso' && sinV));
     const miss = need.find(id => !$(id).value.trim());
-    if (miss) { msg.textContent = 'Te falta rellenar algún campo.'; $(miss).focus(); return; }
-    if (!/^\d{1,2}:[0-5]\d$/.test($('minuto').value)) { msg.textContent = 'El minuto tiene que ir así: 5:46'; $('minuto').focus(); return; }
-    if (!/^(\+34)?[67]\d{8}$/.test($('tel').value.replace(/[\s.-]/g, ''))) { msg.textContent = 'Pon un móvil español con Bizum, por ejemplo 600 000 000.'; $('tel').focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('correo').value.trim())) { msg.textContent = 'Revisa el correo.'; $('correo').focus(); return; }
+    if (miss) { msg.textContent = 'Te falta rellenar algún campo.'; fo($(miss)); return; }
+    if (!/^\d{1,2}:[0-5]\d$/.test($('minuto').value)) { msg.textContent = 'El minuto tiene que ir así: 5:46'; fo($('minuto')); return; }
+    if (!/^(\+34)?[67]\d{8}$/.test($('tel').value.replace(/[\s.-]/g, ''))) { msg.textContent = 'Pon un móvil español con Bizum, por ejemplo 600 000 000.'; fo($('tel')); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('correo').value.trim())) { msg.textContent = 'Revisa el correo.'; fo($('correo')); return; }
     if (!$('uso').checked) { msg.textContent = 'Marca la casilla de uso personal para seguir.'; return; }
     if (!$('priv').checked) { msg.textContent = 'Marca la casilla de privacidad y condiciones para seguir.'; return; }
     if (!FORM_URL) { msg.textContent = 'Los pedidos todavía no están abiertos. Escríbenos a hola@versowear.es'; return; }
     msg.textContent = 'Enviando...';
     try {
       const r = await fetch(FORM_URL, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) });
-      if (r.ok) { msg.textContent = 'Recibido. En 48 horas te mandamos el diseño a tu correo y, si te gusta, la solicitud de Bizum a tu móvil.'; f.reset(); $('pImg').setAttribute('href', ''); $('pPh').style.display = ''; draw(); }
+      if (r.ok) { msg.textContent = 'Recibido. En 48 horas te mandamos el diseño a tu correo y, si te gusta, la solicitud de Bizum a tu móvil.'; f.reset(); sinV = false; $('verso').disabled = false; $('sinVerso').setAttribute('aria-pressed', 'false'); dur = 0; $('durNote').textContent = ''; cuenta(); $('pImg').setAttribute('href', ''); $('pPh').style.display = ''; draw(); }
       else msg.textContent = 'No se ha podido enviar. Prueba otra vez o escríbenos a hola@versowear.es';
     } catch (err) { msg.textContent = 'No se ha podido enviar. Prueba otra vez o escríbenos a hola@versowear.es'; }
   });
