@@ -186,9 +186,9 @@ input[type=range]{padding:0;min-height:0;height:32px;background:none;border:0;ac
       <defs><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.45"/></filter><filter id="bn" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.15" intercept="-0.06"/><feFuncG type="linear" slope="1.15" intercept="-0.06"/><feFuncB type="linear" slope="1.15" intercept="-0.06"/></feComponentTransfer></filter></defs>
       <g id="pDz" class="dz" font-family="Archivo, 'Arial Black', Arial, sans-serif" style="font-stretch:125%" fill="#ecebe6" text-anchor="middle" filter="url(#ink)" opacity=".95">
         <text id="pArt" x="525" y="588" font-weight="900" font-size="72" letter-spacing="1">ARTISTA</text>
-        <rect id="pFrame" x="255" y="636" width="540" height="304" fill="#2a2a2e" stroke="#e9e6e0" stroke-width="3"/>
-        <text id="pPh" x="525" y="798" font-size="26" fill="#a19d97">PORTADA</text>
-        <image id="pImg" filter="url(#bn)" x="257" y="638" width="536" height="300" preserveAspectRatio="xMidYMid slice" href=""/>
+        <rect id="pFrame" x="345" y="636" width="360" height="360" fill="#2a2a2e" stroke="#e9e6e0" stroke-width="3"/>
+        <text id="pPh" x="525" y="824" font-size="26" fill="#a19d97">PORTADA</text>
+        <image id="pImg" filter="url(#bn)" x="347" y="638" width="356" height="356" preserveAspectRatio="xMidYMid slice" href=""/>
         <g id="pVerso" font-weight="400" font-size="33" letter-spacing="2" style="font-family:Michroma,'Archivo',sans-serif;font-stretch:100%"></g>
         <g id="pFoot" font-weight="800" font-size="20">
           <text id="pSong" x="440" y="1210" text-anchor="end">CANCIÓN</text>
@@ -433,10 +433,10 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     const nV = Math.max(1, vt.length);
     const fsV = [40, 34, 30, 26][nV - 1] || 26;
     const lh = Math.round(fsV * 1.24);
-    vt.forEach((t, i) => { t.setAttribute('y', 984 + fsV + i * lh); fit(t, fsV, fsV, 640); });
-    const last = 984 + fsV + (nV - 1) * lh;
+    vt.forEach((t, i) => { t.setAttribute('y', 1030 + fsV + i * lh); fit(t, fsV, fsV, 640); });
+    const last = 1030 + fsV + (nV - 1) * lh;
     if (vt.length) q('pFoot').setAttribute('transform', 'translate(0 ' + (last + 60 + off - 1210) + ')');
-    else q('pFoot').setAttribute('transform', 'translate(' + Math.round(525 * (1 - 1.5)) + ' ' + Math.round(1050 + off * 1.5 - 1210 * 1.5) + ') scale(1.5)');
+    else q('pFoot').setAttribute('transform', 'translate(' + Math.round(525 * (1 - 1.5)) + ' ' + Math.round(1100 + off * 1.5 - 1210 * 1.5) + ') scale(1.5)');
   };
 
   // Ejemplos extra: se pintan solos con la portada de iTunes. Para añadir uno, añade una línea aquí.
