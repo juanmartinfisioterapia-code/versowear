@@ -135,7 +135,7 @@ input[type=range]{padding:0;min-height:0;height:32px;background:none;border:0;ac
 
       <div class="paso" data-p="2" hidden>
         <div><label for="verso">Tu verso favorito <span>(hasta 4 líneas; Intro para cambiar de línea)</span></label><textarea id="verso" name="verso" maxlength="160" required></textarea>
-          <div class="vbar"><span id="vCount">0 / 4 líneas</span><a id="verLetra" href="#" target="_blank" rel="noopener" hidden>Ver la letra ↗</a></div>
+          <div class="vbar"><span id="vCount">0 / 4 líneas</span><a id="verLetra" href="#" target="_blank" rel="noopener" hidden>Ver la letra en letras.com <b aria-hidden="true">→</b></a></div>
           <button type="button" class="ghost" id="sinVerso" aria-pressed="false">Sin verso (tema sin letra)</button><input type="hidden" id="sinv" name="sin_verso" value="no"></div>
         <div><label for="minuto">El segundo exacto que te hizo vibrar</label><input id="minuto" name="minuto" placeholder="0:00" inputmode="numeric" maxlength="5" required>
           <div class="vbar"><span id="durNote"></span><a id="oirSp" href="#" target="_blank" rel="noopener" hidden>▶ Escúchala en Spotify ↗</a></div></div>
@@ -354,6 +354,10 @@ footer{font-size:10px!important;letter-spacing:.16em;text-transform:uppercase}
 .mas summary{cursor:pointer;font:400 10.5px Michroma,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);display:inline-block;padding:10px 14px;list-style:none}.mas summary::-webkit-details-marker{display:none}.mas[open] summary{color:var(--ink)}
 .btn.quiero{width:100%;margin-top:14px;background:var(--acc)!important;color:#fff!important}.btn.quiero:hover{background:#fff!important;color:#0a0a0a!important}
 textarea:disabled{opacity:.35}
+.vbar{flex-wrap:wrap;align-items:center}
+#verLetra{display:inline-flex;align-items:center;gap:10px;font:400 12px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)!important;border:1px solid var(--acc);background:rgba(232,50,43,.14);padding:11px 16px;min-height:44px}
+#verLetra b{color:var(--acc);font:900 20px Archivo,sans-serif;letter-spacing:0;line-height:1}
+#verLetra:hover{background:var(--acc)}#verLetra:hover b{color:#fff}
 #disenos{position:absolute!important;left:-10000px;top:0;width:1100px;visibility:hidden;pointer-events:none}
 .eur{font-family:Archivo,sans-serif!important;font-weight:700;letter-spacing:0}
 .tick span{flex:none}
