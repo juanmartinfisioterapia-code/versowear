@@ -189,6 +189,7 @@ svg.blanca [id=pFrame],svg.blanca [data-k=pFrame]{stroke:#141414;fill:#d9d6d0}
   <h2>Así quedan</h2>
   <p class="sub">Arriba el artista, en medio la portada, debajo tu verso y al final el segundo que te hizo vibrar. Siempre en la espalda.</p>
   <div class="grid2">
+    <div class="card" id="fbCard"><img src="img/fatboy-slim.jpg" width="780" height="1040" loading="lazy" alt="Chico de espaldas con camiseta negra de Fatboy Slim, Right Here Right Now, segundo 1:17"><h3>Fatboy Slim · 1:17</h3><p>Right Here, Right Now · camiseta negra</p></div>
   </div>
 </div></section>
 
@@ -377,6 +378,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
     document.body.appendChild(s);
   });
 
+  { const fb = $('fbCard'); if (fb && grid.children[2]) grid.insertBefore(fb, grid.children[2]); }
   const car = $('car'), cards = [...document.querySelectorAll('#disenos .card')];
   cards.forEach(c => { const im = c.querySelector('img, svg').cloneNode(true); im.removeAttribute('loading'); car.appendChild(im); });
   const nS = car.children.length;
