@@ -190,7 +190,6 @@ svg.blanca [id=pFrame],svg.blanca [data-k=pFrame]{stroke:#141414;fill:#d9d6d0}
   <h2>Ejemplos</h2>
   <p class="sub">Artista, portada, tu verso y el segundo exacto. Siempre en la espalda.</p>
   <div class="grid2">
-    <div class="card" id="fbCard"><img src="img/fatboy-slim.jpg" width="780" height="1040" loading="lazy" alt="Chico de espaldas con camiseta negra de Fatboy Slim, Right Here Right Now, segundo 1:17"><h3>Fatboy Slim · 1:17</h3><p>Right Here, Right Now · camiseta negra</p></div>
     <div class="card nocar"><svg viewBox="0 75 1086 1448" role="img" aria-label="Parte de delante de la camiseta negra con el logo VRS WR pequeño en el pecho izquierdo"><defs><filter id="fda"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-opacity=".35"/></filter></defs><rect y="75" width="1086" height="1448" fill="#d9d6cf"/><path d="M300 230 Q400 205 450 200 Q543 290 636 200 Q686 205 786 230 L1010 420 Q1030 440 1010 470 L905 600 L835 545 L840 1330 Q543 1352 246 1330 L251 545 L181 600 L76 470 Q56 440 76 420 Z" fill="#151517" filter="url(#fda)"/><path d="M450 200 Q543 290 636 200" fill="none" stroke="#2a2a2e" stroke-width="18"/><g transform="translate(690 450) scale(.4)" text-anchor="middle" fill="#ecebe6" font-family="Archivo, Arial, sans-serif" font-weight="900" style="font-stretch:125%"><text x="0" y="0" font-size="34">VRS</text><text x="0" y="32" font-size="34">WR</text><rect x="-30" y="40" width="60" height="5" fill="#e8322b"/></g></svg><h3>Delante · negra</h3><p>Solo un logo VRS/WR de 3 cm en el pecho</p></div>
     <div class="card nocar"><svg viewBox="0 75 1086 1448" role="img" aria-label="Parte de delante de la camiseta blanca con el logo VRS WR pequeño en el pecho izquierdo"><defs><filter id="fdb"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-opacity=".35"/></filter></defs><rect y="75" width="1086" height="1448" fill="#2b2b2e"/><path d="M300 230 Q400 205 450 200 Q543 290 636 200 Q686 205 786 230 L1010 420 Q1030 440 1010 470 L905 600 L835 545 L840 1330 Q543 1352 246 1330 L251 545 L181 600 L76 470 Q56 440 76 420 Z" fill="#efede8" filter="url(#fdb)"/><path d="M450 200 Q543 290 636 200" fill="none" stroke="#d6d3cc" stroke-width="18"/><g transform="translate(690 450) scale(.4)" text-anchor="middle" fill="#141414" font-family="Archivo, Arial, sans-serif" font-weight="900" style="font-stretch:125%"><text x="0" y="0" font-size="34">VRS</text><text x="0" y="32" font-size="34">WR</text><rect x="-30" y="40" width="60" height="5" fill="#e8322b"/></g></svg><h3>Delante · blanca</h3><p>Solo un logo VRS/WR de 3 cm en el pecho</p></div>
   </div>
@@ -393,6 +392,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
   // Ejemplos extra: se pintan solos con la portada de iTunes. Para añadir uno, añade una línea aquí.
   const EXTRA = [
     { art: 'Fisher', song: 'Losing It', verso: "I'M LOSING IT", min: '0:14', q: 'Fisher Losing It', mo: 'chica', co: 'negra' },
+    { art: 'Fatboy Slim', song: 'Right Here, Right Now', verso: 'RIGHT HERE / RIGHT NOW', min: '1:17', q: 'Fatboy Slim Right Here Right Now', mo: 'chica', co: 'negra' },
     { art: 'Hugel', song: 'Jamaican', verso: '', min: '1:02', q: 'Hugel Jamaican', mo: 'chica', co: 'negra' },
     { art: 'Josh Butler', song: 'Feels Good', verso: "Read my lips, my eyes / Your fingertips on my mind / Don't do this, don't try", min: '1:00', q: 'Josh Butler Feels Good Hanlei', mo: 'chico', co: 'negra' },
     { art: 'Hugel', song: 'Jamaican', verso: '', min: '1:02', q: 'Hugel Jamaican', mo: 'chico', co: 'negra' },
@@ -426,7 +426,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     document.body.appendChild(s);
   });
 
-  { const f0 = grid.querySelector('.card:not(#fbCard):not(.nocar)'); if (f0) grid.prepend(f0); }
+  { const ref = grid.querySelectorAll('.card:not(.nocar)')[2] || null; grid.querySelectorAll('.nocar').forEach(n => grid.insertBefore(n, ref)); }
   const car = $('car'), cards = [...document.querySelectorAll('#disenos .card:not(.nocar)')];
   cards.forEach(c => { const im = c.querySelector('img, svg').cloneNode(true); im.removeAttribute('loading'); car.appendChild(im); });
   const nS = car.children.length;
