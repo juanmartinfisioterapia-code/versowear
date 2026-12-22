@@ -421,9 +421,29 @@ h1{font-size:clamp(30px,4vw,52px)!important}
   const fitSvg = (sv, mult = 1) => {
     const q = (n) => sv.querySelector('#' + n + ',[data-k="' + n + '"]');
     const fit = (el, base, max, maxW) => { if (!el || !el.textContent) return; el.setAttribute('font-size', base); const w = el.getComputedTextLength(); if (!w) return; el.setAttribute('font-size', Math.round(Math.min(max, base * maxW / w))); };
-    fit(q('pArt'), 100, (sv.dataset.big ? 210 : 125) * Math.min(mult, 1.1), Math.min(600 * mult, +(sv.dataset.maxw || 600)));
-    const dy = +(sv.dataset.dy || 0);
-    ['pFrame', 'pImg', 'pPh'].forEach(n => { const el = q(n); if (el) el.setAttribute('transform', dy ? 'translate(0 ' + dy + ')' : ''); });
+    let dy = +(sv.dataset.dy || 0), cs = 1;
+    const art = q('pArt'), m11 = Math.min(mult, 1.1), maxW = Math.min(600 * mult, +(sv.dataset.maxw || 600));
+    const full = (art.getAttribute('data-full') || art.textContent).trim();
+    art.removeAttribute('data-full'); art.textContent = full;
+    // Regla: el nombre siempre ocupa el ancho de la espalda. Menos letras = letra más grande.
+    // Más de 6 letras y varias palabras = dos filas, también al ancho.
+    const ws = full.split(/\s+/), letras = full.replace(/\s+/g, '').length;
+    let lines = [full];
+    if (ws.length > 1 && letras > 6) {
+      let best = 1, bm = 1e9;
+      for (let i = 1; i < ws.length; i++) { const m = Math.max(ws.slice(0, i).join(' ').length, ws.slice(i).join(' ').length); if (m < bm) { bm = m; best = i; } }
+      lines = [ws.slice(0, best).join(' '), ws.slice(best).join(' ')];
+    }
+    art.textContent = lines.reduce((a, b) => (b.length > a.length ? b : a));
+    fit(art, 100, (lines.length > 1 ? 115 : 140) * m11, maxW);
+    const nfs = +art.getAttribute('font-size'), nlh = Math.round(nfs * 0.9), y1 = Math.round(509 + 0.72 * nfs);
+    art.textContent = ''; art.setAttribute('data-full', full);
+    lines.forEach((t, i) => { const sp = document.createElementNS(SVGNS, 'tspan'); sp.setAttribute('x', 525); sp.setAttribute('y', y1 + i * nlh); sp.textContent = t; art.appendChild(sp); });
+    const extra = Math.max(0, y1 + (lines.length - 1) * nlh - 588);
+    dy += extra; cs = Math.max(0.8, 1 - extra / 440);
+    const cTr = (dy || cs !== 1) ? 'translate(0 ' + dy + ') translate(525 630) scale(' + cs + ') translate(-525 -630)' : '';
+    ['pFrame', 'pImg', 'pPh'].forEach(n => { const el = q(n); if (el) el.setAttribute('transform', cTr); });
+    dy -= Math.round(440 * (1 - cs));
     // Canción larga: se pone encima, centrada, y el segundo debajo del logo
     const s = q('pSong'), mn = q('pMin');
     s.setAttribute('font-size', 20);
@@ -457,7 +477,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     const sv = $('shirt').cloneNode(true);
     sv.removeAttribute('hidden'); sv.removeAttribute('id'); sv.dataset.ex = i;
     setBase(sv, e.mo, e.co);
-    sv.dataset.big = 1; sv.dataset.maxw = e.maxw || { 'chica-negra': 520, 'chica-blanca': 490, 'chico-negra': 580, 'chico-blanca': 550 }[e.mo + '-' + e.co] || 520; sv.dataset.dy = e.dy || 34;
+    sv.dataset.big = 1; sv.dataset.maxw = e.maxw || { 'chica-negra': 560, 'chica-blanca': 520, 'chico-negra': 620, 'chico-blanca': 580 }[e.mo + '-' + e.co] || 560; sv.dataset.dy = e.dy || 34; if (e.stack) sv.dataset.stack = 1;
     sv.setAttribute('aria-label', 'Camiseta ' + e.co + ' con el diseño de ' + e.art + ', ' + e.song + ', segundo ' + e.min + ', vista de espalda');
     sv.querySelectorAll('[id]').forEach(n => { if (n.tagName !== 'filter') { n.dataset.k = n.id; n.removeAttribute('id'); } });
     const k = (n) => sv.querySelector('[data-k="' + n + '"]');
@@ -507,7 +527,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
   });
 
   const draw = () => {
-    $('pArt').textContent = ($('artista').value.trim() || 'ARTISTA').toUpperCase();
+    $('pArt').removeAttribute('data-full'); $('pArt').textContent = ($('artista').value.trim() || 'ARTISTA').toUpperCase();
     $('pSong').textContent = ($('cancion').value.trim() || 'CANCIÓN').toUpperCase();
     $('pMin').textContent = $('minuto').value.trim() || '0:00';
 
