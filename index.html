@@ -421,7 +421,9 @@ h1{font-size:clamp(30px,4vw,52px)!important}
   const fitSvg = (sv, mult = 1) => {
     const q = (n) => sv.querySelector('#' + n + ',[data-k="' + n + '"]');
     const fit = (el, base, max, maxW) => { if (!el || !el.textContent) return; el.setAttribute('font-size', base); const w = el.getComputedTextLength(); if (!w) return; el.setAttribute('font-size', Math.round(Math.min(max, base * maxW / w))); };
-    fit(q('pArt'), 100, 125 * Math.min(mult, 1.1), Math.min(600 * mult, +(sv.dataset.maxw || 600)));
+    fit(q('pArt'), 100, (sv.dataset.big ? 165 : 125) * Math.min(mult, 1.1), Math.min(600 * mult, +(sv.dataset.maxw || 600)));
+    const dy = +(sv.dataset.dy || 0);
+    ['pFrame', 'pImg', 'pPh'].forEach(n => { const el = q(n); if (el) el.setAttribute('transform', dy ? 'translate(0 ' + dy + ')' : ''); });
     // Canción larga: se pone encima, centrada, y el segundo debajo del logo
     const s = q('pSong'), mn = q('pMin');
     s.setAttribute('font-size', 20);
@@ -434,20 +436,20 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     const nV = Math.max(1, vt.length);
     const fsV = [40, 34, 30, 26][nV - 1] || 26;
     const lh = Math.round(fsV * 1.24);
-    vt.forEach((t, i) => { t.setAttribute('y', 1108 + fsV + i * lh); fit(t, fsV, fsV, Math.min(640, +(sv.dataset.maxw || 600) + 60)); });
-    const last = 1108 + fsV + (nV - 1) * lh;
+    vt.forEach((t, i) => { t.setAttribute('y', 1108 + dy + fsV + i * lh); fit(t, fsV, fsV, Math.min(640, +(sv.dataset.maxw || 600) + 60)); });
+    const last = 1108 + dy + fsV + (nV - 1) * lh;
     if (vt.length) q('pFoot').setAttribute('transform', 'translate(0 ' + (last + 60 + off - 1210) + ')');
-    else q('pFoot').setAttribute('transform', 'translate(' + Math.round(525 * (1 - 1.5)) + ' ' + Math.round(1170 + off * 1.5 - 1210 * 1.5) + ') scale(1.5)');
+    else q('pFoot').setAttribute('transform', 'translate(' + Math.round(525 * (1 - 1.5)) + ' ' + Math.round(1170 + dy + off * 1.5 - 1210 * 1.5) + ') scale(1.5)');
   };
 
   // Ejemplos extra: se pintan solos con la portada de iTunes. Para añadir uno, añade una línea aquí.
   const EXTRA = [
     { art: 'Fisher', song: 'Losing It', verso: "I'M LOSING IT", min: '0:14', q: 'Fisher Losing It', mo: 'chica', co: 'negra' },
-    { art: 'DJ Marta', song: 'Himno de Radical', verso: 'Recuerda el pasado / Disfruta el presente / Siempre seremos Radical', min: '0:51', img: 'img/versowear-subir/dj-marta.jpg', mo: 'chica', co: 'blanca' },
+    { art: 'DJ Marta', song: 'Himno de Radical', verso: 'Recuerda el pasado / Disfruta el presente / Siempre seremos Radical', min: '0:51', img: 'img/versowear-subir/dj-marta.jpg', mo: 'chica', co: 'blanca', big: 1, maxw: 560, dy: 34 },
     { art: 'Fatboy Slim', song: 'Right Here, Right Now', verso: 'RIGHT HERE / RIGHT NOW', min: '1:17', q: 'Fatboy Slim Right Here Right Now', mo: 'chico', co: 'negra' },
     { art: 'Hugel', song: 'Jamaican', verso: '', min: '1:02', q: 'Hugel Jamaican', mo: 'chico', co: 'blanca' },
-    { art: 'Daft Punk', song: 'One More Time', verso: 'ONE MORE TIME', min: '0:52', q: 'Daft Punk One More Time', mo: 'chico', co: 'negra' },
-    { art: 'Peggy Gou', song: 'Nanana', verso: '', min: '1:30', q: 'Peggy Gou It Goes Like Nanana', mo: 'chica', co: 'blanca' },
+    { art: 'Daft Punk', song: 'One More Time', verso: 'ONE MORE TIME', min: '0:52', q: 'Daft Punk One More Time', mo: 'chico', co: 'negra', big: 1, maxw: 640, dy: 34 },
+    { art: 'Peggy Gou', song: 'Nanana', verso: '', min: '1:30', q: 'Peggy Gou It Goes Like Nanana', mo: 'chica', co: 'blanca', big: 1, maxw: 560, dy: 34 },
     { art: 'Quevedo', song: 'Columbia', verso: '', min: '0:41', q: 'Quevedo Columbia', mo: 'chico', co: 'negra' },
     { art: 'Josh Butler', song: 'Feels Good', verso: "Read my lips, my eyes / Your fingertips on my mind / Don't do this, don't try", min: '1:00', q: 'Josh Butler Feels Good Hanlei', mo: 'chica', co: 'negra' },
   ];
@@ -456,6 +458,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     const sv = $('shirt').cloneNode(true);
     sv.removeAttribute('hidden'); sv.removeAttribute('id'); sv.dataset.ex = i;
     setBase(sv, e.mo, e.co);
+    if (e.maxw) sv.dataset.maxw = e.maxw; if (e.big) sv.dataset.big = 1; if (e.dy) sv.dataset.dy = e.dy;
     sv.setAttribute('aria-label', 'Camiseta ' + e.co + ' con el diseño de ' + e.art + ', ' + e.song + ', segundo ' + e.min + ', vista de espalda');
     sv.querySelectorAll('[id]').forEach(n => { if (n.tagName !== 'filter') { n.dataset.k = n.id; n.removeAttribute('id'); } });
     const k = (n) => sv.querySelector('[data-k="' + n + '"]');
