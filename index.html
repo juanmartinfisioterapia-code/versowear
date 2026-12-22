@@ -422,7 +422,6 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     const q = (n) => sv.querySelector('#' + n + ',[data-k="' + n + '"]');
     const fit = (el, base, max, maxW) => { if (!el || !el.textContent) return; el.setAttribute('font-size', base); const w = el.getComputedTextLength(); if (!w) return; el.setAttribute('font-size', Math.round(Math.min(max, base * maxW / w))); };
     fit(q('pArt'), 100, (sv.dataset.big ? 210 : 125) * Math.min(mult, 1.1), Math.min(600 * mult, +(sv.dataset.maxw || 600)));
-    { const art = q('pArt'); art.removeAttribute('textLength'); art.removeAttribute('lengthAdjust'); art.style.fontStretch = ''; const lim = +(sv.dataset.limw || 0); if (lim) { for (let st = 120; st >= 75 && art.getComputedTextLength() > lim; st -= 5) art.style.fontStretch = st + '%'; if (art.getComputedTextLength() > lim) { art.setAttribute('textLength', lim); art.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } } }
     const dy = +(sv.dataset.dy || 0);
     ['pFrame', 'pImg', 'pPh'].forEach(n => { const el = q(n); if (el) el.setAttribute('transform', dy ? 'translate(0 ' + dy + ')' : ''); });
     // Canción larga: se pone encima, centrada, y el segundo debajo del logo
@@ -458,7 +457,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     const sv = $('shirt').cloneNode(true);
     sv.removeAttribute('hidden'); sv.removeAttribute('id'); sv.dataset.ex = i;
     setBase(sv, e.mo, e.co);
-    sv.dataset.big = 1; sv.dataset.maxw = e.maxw || { 'chica-negra': 600, 'chica-blanca': 580, 'chico-negra': 660, 'chico-blanca': 640 }[e.mo + '-' + e.co] || 600; sv.dataset.dy = e.dy || 34; sv.dataset.limw = { 'chica-negra': 500, 'chica-blanca': 470, 'chico-negra': 560, 'chico-blanca': 530 }[e.mo + '-' + e.co] || 500;
+    sv.dataset.big = 1; sv.dataset.maxw = e.maxw || { 'chica-negra': 520, 'chica-blanca': 490, 'chico-negra': 580, 'chico-blanca': 550 }[e.mo + '-' + e.co] || 520; sv.dataset.dy = e.dy || 34;
     sv.setAttribute('aria-label', 'Camiseta ' + e.co + ' con el diseño de ' + e.art + ', ' + e.song + ', segundo ' + e.min + ', vista de espalda');
     sv.querySelectorAll('[id]').forEach(n => { if (n.tagName !== 'filter') { n.dataset.k = n.id; n.removeAttribute('id'); } });
     const k = (n) => sv.querySelector('[data-k="' + n + '"]');
