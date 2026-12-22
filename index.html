@@ -657,8 +657,8 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     const sv = car.children[carI]; if (!sv) return;
     const e = EXTRA[+sv.dataset.ex]; if (!e) return;
     $('artista').value = e.art; $('cancion').value = e.song;
-    sinV = !e.verso; $('sinVerso').setAttribute('aria-pressed', sinV); $('sinv').value = sinV ? 'si' : 'no';
-    $('verso').disabled = sinV; $('verso').value = e.verso.split(' / ').join('\n');
+    sinV = false; $('sinVerso').setAttribute('aria-pressed', false); $('sinv').value = 'no';
+    $('verso').disabled = false; $('verso').value = e.verso.split(' / ').join('\n');
     $('minuto').value = e.min; $('modelo').value = e.mo; $('color').value = e.co;
     const img = sv.querySelector('[data-k="pImg"]').getAttribute('href');
     if (img) { $('portadaUrl').value = img; $('pImg').setAttribute('href', img); $('pPh').style.display = 'none'; }
@@ -679,10 +679,10 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     .split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 4).join('\n');
   const cuenta = () => { const n = sinV ? 0 : lines($('verso').value).length; $('vCount').textContent = sinV ? 'Sin verso' : n + ' / 4 líneas'; };
   $('verso').addEventListener('paste', () => setTimeout(() => { $('verso').value = limpia($('verso').value); cuenta(); draw(); }, 0));
-  $('verso').addEventListener('input', cuenta);
+  $('verso').addEventListener('input', () => { if (sinV && $('verso').value.trim()) { sinV = false; $('sinVerso').setAttribute('aria-pressed', false); $('sinv').value = 'no'; } cuenta(); });
   $('sinVerso').addEventListener('click', () => {
     sinV = !sinV; $('sinVerso').setAttribute('aria-pressed', sinV); $('sinv').value = sinV ? 'si' : 'no';
-    $('verso').disabled = sinV; if (sinV) $('verso').value = '';
+    $('verso').disabled = false; if (sinV) $('verso').value = '';
     cuenta(); draw();
   });
 
