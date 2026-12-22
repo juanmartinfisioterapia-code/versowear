@@ -435,8 +435,8 @@ h1{font-size:clamp(30px,4vw,52px)!important}
       lines = [ws.slice(0, best).join(' '), ws.slice(best).join(' ')];
     }
     art.textContent = lines.reduce((a, b) => (b.length > a.length ? b : a));
-    fit(art, 100, (lines.length > 1 ? 115 : 140) * m11, maxW);
-    const nfs = +art.getAttribute('font-size'), nlh = Math.round(nfs * 0.9), y1 = Math.round(509 + 0.72 * nfs);
+    fit(art, 100, (lines.length > 1 ? 108 : 140) * m11, maxW);
+    const nfs = +art.getAttribute('font-size'), nlh = Math.round(nfs * 0.9), y1 = Math.round(540 + 0.72 * nfs);
     art.textContent = ''; art.setAttribute('data-full', full);
     lines.forEach((t, i) => { const sp = document.createElementNS(SVGNS, 'tspan'); sp.setAttribute('x', 525); sp.setAttribute('y', y1 + i * nlh); sp.textContent = t; art.appendChild(sp); });
     const extra = Math.max(0, y1 + (lines.length - 1) * nlh - 588);
@@ -465,7 +465,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
   // Ejemplos extra: se pintan solos con la portada de iTunes. Para añadir uno, añade una línea aquí.
   const EXTRA = [
     { art: 'Fisher', song: 'Losing It', verso: "I'M LOSING IT", min: '0:14', q: 'Fisher Losing It', mo: 'chica', co: 'negra' },
-    { art: 'DJ Marta', song: 'Himno de Radical', verso: 'Recuerda el pasado / Disfruta el presente / Siempre seremos Radical', min: '0:51', img: 'img/versowear-subir/dj-marta.jpg', mo: 'chica', co: 'blanca' },
+    { art: 'DJ Marta', song: 'Himno de Radical', verso: 'Recuerda el pasado / Disfruta el presente / Siempre seremos Radical', min: '0:51', img: 'img/versowear-subir/dj-marta.jpg', mo: 'chica', co: 'blanca', dy: -16 },
     { art: 'Fatboy Slim', song: 'Right Here, Right Now', verso: 'RIGHT HERE / RIGHT NOW', min: '1:17', q: 'Fatboy Slim Right Here Right Now', mo: 'chico', co: 'negra' },
     { art: 'Hugel', song: 'Jamaican', verso: '', min: '1:02', q: 'Hugel Jamaican', mo: 'chico', co: 'blanca' },
     { art: 'Daft Punk', song: 'One More Time', verso: 'ONE MORE TIME', min: '0:52', q: 'Daft Punk One More Time', mo: 'chico', co: 'negra' },
