@@ -411,7 +411,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     sv.querySelector('#pFlat,[data-k="pFlat"]').style.display = fl ? '' : 'none';
     sv.querySelector('#pBase,[data-k="pBase"]').style.display = fl ? 'none' : '';
     if (fl) { sv.classList.toggle('blanca', co === 'blanca'); sv.querySelector('#pDz,[data-k="pDz"]').setAttribute('transform', 'translate(525 905) scale(.86) translate(-525 -880)'); return; }
-    sv.querySelector('#pBase,[data-k="pBase"]').setAttribute('href', co === 'blanca' ? 'img/' + (mo === 'chica' ? 'rubia' : 'chico') + '-blanca.jpg' : 'img/versowear-img./versowear-img/base-' + mo + '-' + co + '.jpg');
+    sv.querySelector('#pBase,[data-k="pBase"]').setAttribute('href', co === 'blanca' ? 'img/versowear-subir/' + (mo === 'chica' ? 'rubia' : 'chico') + '-blanca.jpg' : 'img/versowear-img./versowear-img/base-' + mo + '-' + co + '.jpg');
     sv.classList.toggle('blanca', co === 'blanca');
     sv.dataset.maxw = mo === 'chica' ? (co === 'blanca' ? 460 : 500) : 530;
     sv.querySelector('#pDz,[data-k="pDz"]').setAttribute('transform', mo === 'chico' ? (co === 'blanca' ? 'translate(-20 0)' : 'translate(18 -6)') : co === 'blanca' ? 'translate(-40 40)' : '');
@@ -443,7 +443,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
   // Ejemplos extra: se pintan solos con la portada de iTunes. Para añadir uno, añade una línea aquí.
   const EXTRA = [
     { art: 'Fisher', song: 'Losing It', verso: "I'M LOSING IT", min: '0:14', q: 'Fisher Losing It', mo: 'chica', co: 'negra' },
-    { art: 'DJ Marta', song: 'Himno de Radical', verso: 'Recuerda el pasado / Disfruta el presente / Siempre seremos Radical', min: '0:51', img: 'img/dj-marta.jpg', mo: 'chica', co: 'blanca' },
+    { art: 'DJ Marta', song: 'Himno de Radical', verso: 'Recuerda el pasado / Disfruta el presente / Siempre seremos Radical', min: '0:51', img: 'img/versowear-subir/dj-marta.jpg', mo: 'chica', co: 'blanca' },
     { art: 'Fatboy Slim', song: 'Right Here, Right Now', verso: 'RIGHT HERE / RIGHT NOW', min: '1:17', q: 'Fatboy Slim Right Here Right Now', mo: 'chico', co: 'negra' },
     { art: 'Hugel', song: 'Jamaican', verso: '', min: '1:02', q: 'Hugel Jamaican', mo: 'chico', co: 'blanca' },
     { art: 'Daft Punk', song: 'One More Time', verso: 'ONE MORE TIME', min: '0:52', q: 'Daft Punk One More Time', mo: 'chico', co: 'negra' },
