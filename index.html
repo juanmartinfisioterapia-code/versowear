@@ -512,8 +512,8 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     fitSvg(sv);
     if (e.img || e.disco) { // canción aparte, solo para el mini reproductor
       const cp = 'vwPv' + i, sp = document.createElement('script');
-      window[cp] = (d) => { delete window[cp]; sp.remove(); const r = (d.results || [])[0]; if (r && r.previewUrl) { e.prev = r.previewUrl; if (window.miniSync) window.miniSync(); } };
-      sp.src = 'https://itunes.apple.com/search?entity=song&limit=1&country=ES&term=' + encodeURIComponent(e.art + ' ' + e.song) + '&callback=' + cp;
+      window[cp] = (d) => { delete window[cp]; sp.remove(); const r = (d.results || []).find(x => x.previewUrl); if (r) { e.prev = r.previewUrl; if (window.miniSync) window.miniSync(); } };
+      sp.src = 'https://itunes.apple.com/search?entity=song&limit=5&country=ES&term=' + encodeURIComponent(e.art + ' ' + e.song) + '&callback=' + cp;
       document.head.appendChild(sp);
     }
     if (e.img) { k('pImg').setAttribute('href', e.img); k('pPh').style.display = 'none'; return; }
