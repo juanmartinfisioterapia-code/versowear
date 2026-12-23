@@ -475,6 +475,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     { art: 'Peggy Gou', song: 'Nanana', verso: '', min: '1:30', q: 'Peggy Gou It Goes Like Nanana', mo: 'chica', co: 'blanca' },
     { art: 'Carl Cox', song: 'I Want You', verso: '', min: '1:30', q: 'Carl Cox I Want You Forever', mo: 'chico', co: 'negra' },
     { art: 'Rusowsky', song: 'malibU', verso: 'Ese estilito Malibú / Te va genial', min: '0:54', q: 'Rusowsky malibU', mo: 'chica', co: 'negra' },
+    { art: 'Charlotte de Witte', song: 'The Realm', verso: '', min: '1:00', q: 'Charlotte de Witte', disco: 'Charlotte de Witte', mo: 'chica', co: 'negra' },
     { art: 'Bob Sinclar', song: 'Love Generation', verso: '', min: '1:05', q: 'Bob Sinclar Love Generation', mo: 'chico', co: 'blanca' },
     { art: 'Josh Butler', song: 'Feels Good', verso: "Read my lips, my eyes / Your fingertips on my mind / Don't do this, don't try", min: '1:00', q: 'Josh Butler Feels Good Hanlei', mo: 'chica', co: 'negra' },
   ];
@@ -500,10 +501,10 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     if (e.img) { k('pImg').setAttribute('href', e.img); k('pPh').style.display = 'none'; return; }
     const cb = 'vwEx' + i;
     const s = document.createElement('script');
-    window[cb] = (d) => { delete window[cb]; s.remove(); const r = (d.results || [])[0]; if (!r) return;
+    window[cb] = (d) => { delete window[cb]; s.remove(); const rs = d.results || []; const r = e.disco ? (rs.find(x => (x.collectionName || '').toLowerCase() === e.disco.toLowerCase()) || rs[0]) : rs[0]; if (!r) return;
       const url = r.artworkUrl100.replace('100x100bb', '600x600bb');
       document.querySelectorAll('svg[data-ex="' + i + '"]').forEach(x => { x.querySelector('[data-k="pImg"]').setAttribute('href', url); x.querySelector('[data-k="pPh"]').style.display = 'none'; }); };
-    s.src = 'https://itunes.apple.com/search?entity=song&limit=1&country=ES&term=' + encodeURIComponent(e.q) + '&callback=' + cb;
+    s.src = 'https://itunes.apple.com/search?entity=' + (e.disco ? 'album&limit=25' : 'song&limit=1') + '&country=ES&term=' + encodeURIComponent(e.q) + '&callback=' + cb;
     document.body.appendChild(s);
   });
 
