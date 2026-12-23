@@ -145,6 +145,7 @@ input[type=range]{padding:0;min-height:0;height:32px;background:none;border:0;ac
       </div>
 
       <div class="paso" data-p="2" hidden>
+        <p class="desde" id="desde" hidden>Partes de <b id="desdeT"></b> · <button type="button" class="lnk" data-ir="1">Cambiar canción o disco</button></p>
         <div><label for="verso">Tu verso favorito <span>(hasta 4 líneas; Intro para cambiar de línea)</span></label><textarea id="verso" name="verso" maxlength="160" required></textarea>
           <div class="vbar"><span id="vCount">0 / 4 líneas</span><a id="verLetra" href="#" target="_blank" rel="noopener" hidden>Ver la letra en letras.com <b aria-hidden="true">→</b></a></div>
           <button type="button" class="ghost" id="sinVerso" aria-pressed="false">Sin verso (tema sin letra)</button><input type="hidden" id="sinv" name="sin_verso" value="no"></div>
@@ -356,6 +357,7 @@ input:focus,select:focus,textarea:focus{outline:0!important;border-color:var(--i
 footer{font-size:10px!important;letter-spacing:.16em;text-transform:uppercase}
 #dentro .card svg{aspect-ratio:3/4;height:auto}
 .pasos{display:flex;gap:6px}.pasos i{flex:1;height:3px;background:var(--line)}.pasos i.on{background:var(--acc)}
+.desde{font-size:14px;color:var(--dim);margin:0 0 4px}.desde b{color:var(--ink)}.lnk{font:inherit;background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;cursor:pointer;min-height:32px}
 .resh{font:400 10px Michroma,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:8px 0 2px}
 .ptit{font:400 10.5px Michroma,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:-4px 0 0}
 .paso{display:grid;gap:16px}
@@ -592,7 +594,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     $('pPh').style.display = 'none';
     $('resultados').textContent = '';
     $('busca').value = r.artistName + ' · ' + (esDisco ? r.collectionName : r.trackName);
-    $('editar').hidden = false;
+    $('editar').hidden = false; $('desde').hidden = true;
     dur = esDisco ? 0 : Math.round((r.trackTimeMillis || 0) / 1000); miraSeg();
     draw();
   };
@@ -688,8 +690,12 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     if (img) { $('portadaUrl').value = img; $('pImg').setAttribute('href', img); $('pPh').style.display = 'none'; }
     $('editar').hidden = false; dur = 0; $('durNote').textContent = '';
     $('busca').value = ''; $('resultados').textContent = '';
-    cuenta(); draw(); irPaso(1, true);
+    $('desdeT').textContent = e.art + ' · ' + e.song; $('desde').hidden = false;
+    cuenta(); draw(); irPaso(2, true);
   });
+  // Al entrar (o volver atrás con el navegador) se empieza siempre por el paso 1
+  irPaso(1);
+  addEventListener('pageshow', ev => { if (ev.persisted) irPaso(1); });
 
   // Intro en el buscador elige el primer resultado
   $('busca').addEventListener('keydown', ev => {
