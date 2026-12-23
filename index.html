@@ -201,6 +201,7 @@ input[type=range]{padding:0;min-height:0;height:32px;background:none;border:0;ac
         
       </g>
     </svg>
+    <div class="mini" id="mini" hidden><button type="button" id="play" aria-label="Escuchar un trozo de la canción">▶</button><div class="mt"><b id="miniT"></b><small>Escucha 30 segundos · Apple Music</small><div class="mbar"><i id="mpro"></i></div></div></div>
     <p class="small" id="pNote" style="text-align:center;margin:8px 0 0">Ejemplo: Fisher · Losing It · 0:14. Empieza a escribir y verás la tuya.</p>
     <p style="text-align:center;margin:6px 0 0"><button type="button" class="tog" id="tog" hidden>Ver el ejemplo</button></p>
   </div>
@@ -358,6 +359,7 @@ footer{font-size:10px!important;letter-spacing:.16em;text-transform:uppercase}
 #dentro .card svg{aspect-ratio:3/4;height:auto}
 .pasos{display:flex;gap:6px}.pasos i{flex:1;height:3px;background:var(--line)}.pasos i.on{background:var(--acc)}
 .desde{font-size:14px;color:var(--dim);margin:0 0 4px}.desde b{color:var(--ink)}.lnk{font:inherit;background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;cursor:pointer;min-height:32px}
+.mini{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:8px 10px;border:1px solid var(--line);background:var(--bg2)}#play{width:44px;height:44px;border:0;background:var(--acc);color:#fff;font-size:16px;cursor:pointer;flex:none}.mini .mt{flex:1;min-width:0}.mini b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini small{font-size:12px;color:var(--dim)}.mbar{height:3px;background:var(--line);margin-top:6px}.mbar i{display:block;height:100%;width:0;background:var(--acc)}
 .resh{font:400 10px Michroma,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:8px 0 2px}
 .ptit{font:400 10.5px Michroma,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:-4px 0 0}
 .paso{display:grid;gap:16px}
@@ -469,7 +471,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     const nV = Math.max(1, vt.length);
     const fsV = [40, 34, 30, 26][nV - 1] || 26;
     const lh = Math.round(fsV * 1.24);
-    vt.forEach((t, i) => { t.setAttribute('y', 1108 + dy + fsV + i * lh); fit(t, fsV, fsV, Math.min(600, +(sv.dataset.maxw || 600) + 10)); });
+    vt.forEach((t, i) => { t.setAttribute('y', 1108 + dy + fsV + i * lh); fit(t, fsV, fsV, Math.min(500, +(sv.dataset.maxw || 600) - 40)); });
     const last = 1108 + dy + fsV + (nV - 1) * lh;
     if (vt.length) q('pFoot').setAttribute('transform', 'translate(' + fdx + ' ' + (last + 60 + off - 1210) + ')');
     else q('pFoot').setAttribute('transform', 'translate(' + Math.round(525 * (1 - 1.5) + fdx * 1.5) + ' ' + Math.round(1170 + dy + off * 1.5 - 1210 * 1.5) + ') scale(1.5)');
@@ -511,7 +513,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     if (e.img) { k('pImg').setAttribute('href', e.img); k('pPh').style.display = 'none'; return; }
     const cb = 'vwEx' + i;
     const s = document.createElement('script');
-    window[cb] = (d) => { delete window[cb]; s.remove(); const rs = d.results || []; const r = e.disco ? (rs.find(x => (x.collectionName || '').toLowerCase() === e.disco.toLowerCase()) || rs[0]) : rs[0]; if (!r) return;
+    window[cb] = (d) => { delete window[cb]; s.remove(); const rs = d.results || []; const r = e.disco ? (rs.find(x => (x.collectionName || '').toLowerCase() === e.disco.toLowerCase()) || rs[0]) : rs[0]; if (!r) return; e.prev = r.previewUrl || e.prev || ''; if (window.miniSync) window.miniSync();
       const url = r.artworkUrl100.replace('100x100bb', '600x600bb');
       document.querySelectorAll('svg[data-ex="' + i + '"]').forEach(x => { x.querySelector('[data-k="pImg"]').setAttribute('href', url); x.querySelector('[data-k="pPh"]').style.display = 'none'; }); };
     s.src = 'https://itunes.apple.com/search?entity=' + (e.disco ? 'album&limit=25' : 'song&limit=1') + '&country=ES&term=' + encodeURIComponent(e.q) + '&callback=' + cb;
@@ -528,13 +530,26 @@ h1{font-size:clamp(30px,4vw,52px)!important}
   const carNote = () => { const c = cards[carI]; if (!c || $('ex').hidden) return;
     $('pNote').textContent = 'Ejemplo: ' + c.querySelector('h3').textContent + ' · ' + c.querySelector('p').textContent.split(' · ')[0] + '. Desliza para ver más o empieza a escribir y verás la tuya.'; };
   const carSet = () => { carI = Math.round(car.scrollLeft / car.clientWidth);
-    [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === carI)); carNote(); };
+    [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === carI)); carNote(); if (window.miniSync) window.miniSync(); };
   car.addEventListener('scroll', () => { clearTimeout(car._t); car._t = setTimeout(carSet, 80); });
   const carGo = (d) => car.scrollTo({ left: ((carI + d + nS) % nS) * car.clientWidth, behavior: 'smooth' });
   $('carL').addEventListener('click', () => carGo(-1));
   $('carR').addEventListener('click', () => carGo(1));
   carSet();
 
+  // Mini reproductor: 30 s de la canción (avance de Apple Music)
+  const audio = new Audio(); audio.preload = 'none'; let chosen = { url: '', t: '' };
+  window.miniSync = () => {
+    let u = '', t = '';
+    if (!$('ex').hidden) { const sv = car.children[carI]; const e = sv && EXTRA[+sv.dataset.ex]; if (e) { u = e.prev || ''; t = e.art + ' · ' + e.song; } }
+    else { u = chosen.url; t = chosen.t; }
+    if (u !== (audio.dataset.u || '')) { audio.pause(); audio.dataset.u = u; if (u) audio.src = u; else audio.removeAttribute('src'); $('mpro').style.width = '0'; }
+    $('mini').hidden = !u; $('miniT').textContent = t; $('play').textContent = audio.paused ? '▶' : '❚❚';
+  };
+  $('play').addEventListener('click', () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); });
+  ['play', 'pause', 'ended'].forEach(ev => audio.addEventListener(ev, () => { $('play').textContent = audio.paused ? '▶' : '❚❚'; $('play').setAttribute('aria-label', audio.paused ? 'Escuchar un trozo de la canción' : 'Pausar'); }));
+  audio.addEventListener('timeupdate', () => { $('mpro').style.width = (audio.duration ? 100 * audio.currentTime / audio.duration : 0) + '%'; });
+  window.setChosen = (url, t) => { chosen = { url: url || '', t: t || '' }; window.miniSync(); };
   let showEx = false;
   $('tog').addEventListener('click', () => {
     showEx = !showEx;
@@ -544,6 +559,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
   });
 
   const draw = () => {
+    if (window.miniSync) window.miniSync();
     $('pArt').removeAttribute('data-full'); $('pArt').textContent = ($('artista').value.trim() || 'ARTISTA').toUpperCase();
     $('pSong').textContent = ($('cancion').value.trim() || 'CANCIÓN').toUpperCase();
     $('pMin').textContent = $('minuto').value.trim() || '0:00';
@@ -606,6 +622,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     $('resultados').textContent = '';
     $('busca').value = r.artistName + ' · ' + (esDisco ? r.collectionName : r.trackName);
     $('editar').hidden = false; $('desde').hidden = true;
+    if (window.setChosen) window.setChosen(esDisco ? '' : r.previewUrl, r.artistName + ' · ' + (esDisco ? r.collectionName : r.trackName));
     dur = esDisco ? 0 : Math.round((r.trackTimeMillis || 0) / 1000); miraSeg();
     draw();
   };
@@ -702,6 +719,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     $('editar').hidden = false; dur = 0; $('durNote').textContent = '';
     $('busca').value = ''; $('resultados').textContent = '';
     $('desdeT').textContent = e.art + ' · ' + e.song; $('desde').hidden = false;
+    if (window.setChosen) window.setChosen(e.prev, e.art + ' · ' + e.song);
     cuenta(); draw(); irPaso(2, true);
   });
   // Al entrar (o volver atrás con el navegador) se empieza siempre por el paso 1
