@@ -540,7 +540,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     const g = $('pVerso');
     g.textContent = '';
     const ls = lines($('verso').value);
-    (ls.length ? ls : ['TU VERSO FAVORITO']).forEach((t, i) => {
+    (ls.length ? ls : $('sinv').value === 'si' ? [] : ['TU VERSO FAVORITO']).forEach((t, i) => {
       const el = document.createElementNS(SVGNS, 'text');
       el.setAttribute('x', 525);
       el.setAttribute('y', 1066 + i * 42);
