@@ -447,13 +447,13 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     const cTr = (dy || cs !== 1) ? 'translate(0 ' + dy + ') translate(525 630) scale(' + cs + ') translate(-525 -630)' : '';
     ['pFrame', 'pImg', 'pPh'].forEach(n => { const el = q(n); if (el) el.setAttribute('transform', cTr); });
     dy -= Math.round(440 * (1 - cs));
-    // Canción larga: se pone encima, centrada, y el segundo debajo del logo
+    // Canción larga: canción arriba, el segundo justo debajo y el logo abajo del todo
     const s = q('pSong'), mn = q('pMin');
     s.setAttribute('font-size', 20);
     const stack = s.getComputedTextLength() > 190;
-    if (stack) { s.setAttribute('x', 525); s.setAttribute('y', 1176); s.setAttribute('text-anchor', 'middle'); fit(s, 22, 22, 520); mn.setAttribute('x', 525); mn.setAttribute('y', 1262); mn.setAttribute('text-anchor', 'middle'); }
+    if (stack) { s.setAttribute('x', 525); s.setAttribute('y', 1140); s.setAttribute('text-anchor', 'middle'); fit(s, 22, 22, 520); mn.setAttribute('x', 525); mn.setAttribute('y', 1171); mn.setAttribute('text-anchor', 'middle'); }
     else { s.setAttribute('x', 440); s.setAttribute('y', 1210); s.setAttribute('text-anchor', 'end'); fit(s, 20, 20, 300); mn.setAttribute('x', 610); mn.setAttribute('y', 1210); mn.setAttribute('text-anchor', 'start'); }
-    const off = stack ? 34 : 0;
+    const off = stack ? 70 : 0;
     // Verso: poco texto = letra grande; mucho texto = letra pequeña
     const vt = [...q('pVerso').querySelectorAll('text')];
     const nV = Math.max(1, vt.length);
