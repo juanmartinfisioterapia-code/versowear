@@ -491,7 +491,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     const sv = $('shirt').cloneNode(true);
     sv.removeAttribute('hidden'); sv.removeAttribute('id'); sv.dataset.ex = i;
     setBase(sv, e.mo, e.co, e.foto);
-    sv.dataset.big = 1; sv.dataset.maxw = e.maxw || { 'chica-negra': 560, 'chica-blanca': 520, 'chico-negra': 620, 'chico-blanca': 580 }[e.mo + '-' + e.co] || 560; sv.dataset.dy = e.dy || 34; if (e.stack) sv.dataset.stack = 1;
+    sv.dataset.big = 1; sv.dataset.maxw = e.maxw || { 'chica-negra': 480, 'chica-blanca': 520, 'chico-negra': 620, 'chico-blanca': 580 }[e.mo + '-' + e.co] || 560; sv.dataset.dy = e.dy || 34; if (e.stack) sv.dataset.stack = 1;
     sv.setAttribute('aria-label', 'Camiseta ' + e.co + ' con el diseño de ' + e.art + ', ' + e.song + ', segundo ' + e.min + ', vista de espalda');
     sv.querySelectorAll('[id]').forEach(n => { if (n.tagName !== 'filter') { n.dataset.k = n.id; n.removeAttribute('id'); } });
     const k = (n) => sv.querySelector('[data-k="' + n + '"]');
