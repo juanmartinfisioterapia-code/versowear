@@ -462,6 +462,8 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     if (stack) { s.setAttribute('x', 525); s.setAttribute('y', 1140); s.setAttribute('text-anchor', 'middle'); fit(s, 22, 22, 520); mn.setAttribute('x', 525); mn.setAttribute('y', 1171); mn.setAttribute('text-anchor', 'middle'); }
     else { s.setAttribute('x', 440); s.setAttribute('y', 1210); s.setAttribute('text-anchor', 'end'); fit(s, 20, 20, 300); mn.setAttribute('x', 610); mn.setAttribute('y', 1210); mn.setAttribute('text-anchor', 'start'); }
     const off = stack ? 70 : 0;
+    // Fila de canción, logo y segundo: centrada en la espalda
+    const fdx = stack ? 0 : Math.round((s.getComputedTextLength() - mn.getComputedTextLength()) / 2);
     // Verso: poco texto = letra grande; mucho texto = letra pequeña
     const vt = [...q('pVerso').querySelectorAll('text')];
     const nV = Math.max(1, vt.length);
@@ -469,8 +471,8 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     const lh = Math.round(fsV * 1.24);
     vt.forEach((t, i) => { t.setAttribute('y', 1108 + dy + fsV + i * lh); fit(t, fsV, fsV, Math.min(600, +(sv.dataset.maxw || 600) + 10)); });
     const last = 1108 + dy + fsV + (nV - 1) * lh;
-    if (vt.length) q('pFoot').setAttribute('transform', 'translate(0 ' + (last + 60 + off - 1210) + ')');
-    else q('pFoot').setAttribute('transform', 'translate(' + Math.round(525 * (1 - 1.5)) + ' ' + Math.round(1170 + dy + off * 1.5 - 1210 * 1.5) + ') scale(1.5)');
+    if (vt.length) q('pFoot').setAttribute('transform', 'translate(' + fdx + ' ' + (last + 60 + off - 1210) + ')');
+    else q('pFoot').setAttribute('transform', 'translate(' + Math.round(525 * (1 - 1.5) + fdx * 1.5) + ' ' + Math.round(1170 + dy + off * 1.5 - 1210 * 1.5) + ') scale(1.5)');
   };
 
   // Ejemplos extra: se pintan solos con la portada de iTunes. Para añadir uno, añade una línea aquí.
