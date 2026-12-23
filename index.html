@@ -126,7 +126,7 @@ input[type=range]{padding:0;min-height:0;height:32px;background:none;border:0;ac
       <p class="ptit" id="ptit" aria-live="polite">Paso 1 de 4 · Tu canción</p>
 
       <div class="paso" data-p="1">
-        <div class="buscar"><label for="busca">Busca tu canción <span>(artista y título, y pulsa Intro)</span></label><input id="busca" type="search" autocomplete="off" enterkeyhint="search" placeholder="Ej: Fatboy Slim Right Here">
+        <div class="buscar"><label for="busca">Busca tu canción o tu disco <span>(artista, canción o disco)</span></label><input id="busca" type="search" autocomplete="off" enterkeyhint="search" placeholder="Ej: Fisher Losing It">
           <div id="resultados" class="res" role="listbox" aria-label="Canciones encontradas"></div>
           <input type="hidden" id="portadaUrl" name="portada_url"><input type="hidden" id="disco" name="disco"></div>
         <div class="row2">
@@ -356,6 +356,7 @@ input:focus,select:focus,textarea:focus{outline:0!important;border-color:var(--i
 footer{font-size:10px!important;letter-spacing:.16em;text-transform:uppercase}
 #dentro .card svg{aspect-ratio:3/4;height:auto}
 .pasos{display:flex;gap:6px}.pasos i{flex:1;height:3px;background:var(--line)}.pasos i.on{background:var(--acc)}
+.resh{font:400 10px Michroma,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:8px 0 2px}
 .ptit{font:400 10.5px Michroma,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:-4px 0 0}
 .paso{display:grid;gap:16px}
 .nav2{display:flex;gap:10px;margin-top:6px}.nav2 .btn{flex:1}
@@ -580,42 +581,65 @@ h1{font-size:clamp(30px,4vw,52px)!important}
 
   // Buscador de canciones: trae portada, artista y título
   let tBusca = null, nBusca = 0;
-  const pinta = (lista) => {
+  const elige = (r, esDisco) => {
+    const big = r.artworkUrl100.replace(/\/\d+x\d+bb/, '/1200x1200bb');
+    const limpio = t => (t || '').replace(/\s*[\(\[].*?[\)\]]\s*/g, ' ').replace(/\s+-\s+.*$/, '').trim().slice(0, 30);
+    $('artista').value = r.artistName.slice(0, 30);
+    $('cancion').value = limpio(esDisco ? r.collectionName : r.trackName);
+    $('portadaUrl').value = big;
+    $('disco').value = r.collectionName;
+    $('pImg').setAttribute('href', big);
+    $('pPh').style.display = 'none';
+    $('resultados').textContent = '';
+    $('busca').value = r.artistName + ' · ' + (esDisco ? r.collectionName : r.trackName);
+    $('editar').hidden = false;
+    dur = esDisco ? 0 : Math.round((r.trackTimeMillis || 0) / 1000); miraSeg();
+    draw();
+  };
+  const pinta = (canciones, discos) => {
     const box = $('resultados');
     box.textContent = '';
-    lista.forEach(r => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      const img = document.createElement('img');
-      img.src = r.artworkUrl100; img.alt = '';
-      const txt = document.createElement('span');
-      const t1 = document.createElement('b'); t1.textContent = r.trackName;
-      const t2 = document.createElement('small'); t2.textContent = r.artistName + ' · ' + r.collectionName + (r.releaseDate ? ' · ' + r.releaseDate.slice(0, 4) : '') + (r.trackTimeMillis ? ' · ' + mmss(Math.round(r.trackTimeMillis / 1000)) : '');
-      txt.append(t1, t2); b.append(img, txt);
-      b.addEventListener('click', () => {
-        const big = r.artworkUrl100.replace(/\/\d+x\d+bb/, '/1200x1200bb');
-        $('artista').value = r.artistName.slice(0, 30);
-        $('cancion').value = r.trackName.replace(/\s*[\(\[].*?[\)\]]\s*/g, ' ').replace(/\s+-\s+.*$/, '').trim().slice(0, 30);
-        $('portadaUrl').value = big;
-        $('disco').value = r.collectionName;
-        $('pImg').setAttribute('href', big);
-        $('pPh').style.display = 'none';
-        box.textContent = '';
-        $('busca').value = r.artistName + ' · ' + r.trackName;
-        $('editar').hidden = false;
-        dur = Math.round((r.trackTimeMillis || 0) / 1000); miraSeg();
-        draw();
+    const grupo = (titulo, lista, esDisco) => {
+      if (!lista.length) return;
+      const h = document.createElement('p'); h.className = 'resh'; h.textContent = titulo; box.appendChild(h);
+      lista.forEach(r => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        const img = document.createElement('img');
+        img.src = r.artworkUrl100; img.alt = '';
+        const txt = document.createElement('span');
+        const t1 = document.createElement('b'); t1.textContent = esDisco ? r.collectionName : r.trackName;
+        const t2 = document.createElement('small');
+        t2.textContent = esDisco
+          ? r.artistName + ' · Disco' + (r.releaseDate ? ' · ' + r.releaseDate.slice(0, 4) : '')
+          : r.artistName + ' · ' + r.collectionName + (r.releaseDate ? ' · ' + r.releaseDate.slice(0, 4) : '') + (r.trackTimeMillis ? ' · ' + mmss(Math.round(r.trackTimeMillis / 1000)) : '');
+        txt.append(t1, t2); b.append(img, txt);
+        b.addEventListener('click', () => elige(r, esDisco));
+        box.appendChild(b);
       });
-      box.appendChild(b);
-    });
+    };
+    grupo('Canciones', canciones, false);
+    grupo('Discos', discos, true);
+    if (!canciones.length && !discos.length) box.textContent = 'No sale nada. Prueba con otras palabras o escribe el artista y la canción a mano.';
+  };
+  const jsonp = (url, ok) => {
+    const cb = 'vwJ' + Math.random().toString(36).slice(2);
+    const s = document.createElement('script');
+    window[cb] = d => { delete window[cb]; s.remove(); ok((d && d.results) || []); };
+    s.onerror = () => { delete window[cb]; s.remove(); ok(null); };
+    s.src = url + '&callback=' + cb;
+    document.head.appendChild(s);
   };
   const busca = (q) => {
-    const id = ++nBusca, cb = 'vwBusca' + id;
-    window[cb] = (d) => { delete window[cb]; s.remove(); if (id === nBusca) pinta((d.results || []).slice(0, 6)); };
-    const s = document.createElement('script');
-    s.src = 'https://itunes.apple.com/search?entity=song&limit=6&country=ES&term=' + encodeURIComponent(q) + '&callback=' + cb;
-    s.onerror = () => { $('resultados').textContent = 'No se ha podido buscar ahora. Escribe el artista y la canción a mano.'; };
-    document.head.appendChild(s);
+    const id = ++nBusca, base = 'https://itunes.apple.com/search?country=ES&term=' + encodeURIComponent(q);
+    let can, dis;
+    const fin = () => {
+      if (can === undefined || dis === undefined || id !== nBusca) return;
+      if (can === null && dis === null) { $('resultados').textContent = 'No se ha podido buscar ahora. Escribe el artista y la canción a mano.'; return; }
+      pinta((can || []).slice(0, 5), (dis || []).slice(0, 3));
+    };
+    jsonp(base + '&entity=song&limit=5', r => { can = r; fin(); });
+    jsonp(base + '&entity=album&limit=3', r => { dis = r; fin(); });
   };
   $('busca').addEventListener('input', e => {
     clearTimeout(tBusca);
@@ -663,7 +687,8 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     const img = sv.querySelector('[data-k="pImg"]').getAttribute('href');
     if (img) { $('portadaUrl').value = img; $('pImg').setAttribute('href', img); $('pPh').style.display = 'none'; }
     $('editar').hidden = false; dur = 0; $('durNote').textContent = '';
-    cuenta(); draw(); irPaso(2, true);
+    $('busca').value = ''; $('resultados').textContent = '';
+    cuenta(); draw(); irPaso(1, true);
   });
 
   // Intro en el buscador elige el primer resultado
