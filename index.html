@@ -421,7 +421,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     if (mo === 'chica' && co === 'negra') {
       sv.querySelector('#pBase,[data-k="pBase"]').setAttribute('href', 'img/modelos/' + (foto || FOTOS_CHICA_NEGRA[0]) + '.svg');
       sv.classList.remove('blanca'); sv.dataset.maxw = 500;
-      sv.querySelector('#pDz,[data-k="pDz"]').setAttribute('transform', 'translate(595 540) scale(1.04) translate(-525 -500)');
+      sv.querySelector('#pDz,[data-k="pDz"]').setAttribute('transform', foto === 'pelirroja-negra-1' ? 'translate(568 548) scale(1.07) translate(-525 -500)' : 'translate(595 540) scale(1.04) translate(-525 -500)');
       return;
     }
     sv.querySelector('#pBase,[data-k="pBase"]').setAttribute('href', co === 'blanca' ? 'img/versowear-subir/' + (mo === 'chica' ? 'rubia' : 'chico') + '-blanca.jpg' : 'img/versowear-img./versowear-img/base-' + mo + '-' + co + '.jpg');
@@ -460,7 +460,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     // Canción larga: canción arriba, el segundo justo debajo y el logo abajo del todo
     const s = q('pSong'), mn = q('pMin');
     s.setAttribute('font-size', 20);
-    const stack = s.getComputedTextLength() > 190;
+    const stack = s.getComputedTextLength() > 125;
     if (stack) { s.setAttribute('x', 525); s.setAttribute('y', 1140); s.setAttribute('text-anchor', 'middle'); fit(s, 22, 22, 520); mn.setAttribute('x', 525); mn.setAttribute('y', 1171); mn.setAttribute('text-anchor', 'middle'); }
     else { s.setAttribute('x', 440); s.setAttribute('y', 1210); s.setAttribute('text-anchor', 'end'); fit(s, 20, 20, 300); mn.setAttribute('x', 610); mn.setAttribute('y', 1210); mn.setAttribute('text-anchor', 'start'); }
     const off = stack ? 70 : 0;
@@ -474,7 +474,7 @@ h1{font-size:clamp(30px,4vw,52px)!important}
     vt.forEach((t, i) => { t.setAttribute('y', 1108 + dy + fsV + i * lh); fit(t, fsV, fsV, Math.min(500, +(sv.dataset.maxw || 600) - 40)); });
     const last = 1108 + dy + fsV + (nV - 1) * lh;
     if (vt.length) q('pFoot').setAttribute('transform', 'translate(' + fdx + ' ' + (last + 60 + off - 1210) + ')');
-    else q('pFoot').setAttribute('transform', 'translate(' + Math.round(525 * (1 - 1.5) + fdx * 1.5) + ' ' + Math.round(1170 + dy + off * 1.5 - 1210 * 1.5) + ') scale(1.5)');
+    else { const fs = stack ? 1.25 : 1.5; q('pFoot').setAttribute('transform', 'translate(' + Math.round(525 * (1 - fs) + fdx * fs) + ' ' + Math.round(1170 + dy + off * fs - 1210 * fs) + ') scale(' + fs + ')'); }
   };
 
   // Ejemplos extra: se pintan solos con la portada de iTunes. Para añadir uno, añade una línea aquí.
